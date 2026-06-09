@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { venue } from "@/lib/schedule";
 
 const links = [
   { href: "#this-week", label: "This Week" },
   { href: "#about", label: "About" },
   { href: "#calendar", label: "Calendar" },
-  { href: "#performers", label: "Performers" },
   { href: "#visit", label: "Visit" },
 ];
 
@@ -56,10 +56,12 @@ export function Nav() {
         </ul>
 
         <a
-          href="#performers"
+          href={venue.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
           className="hidden md:inline-flex items-center px-4 py-2 text-xs uppercase tracking-widest font-semibold text-[color:var(--color-bone)] border border-[color:var(--color-nerve)]/60 hover:neon-outline hover:text-[color:var(--color-nerve-hot)] transition-all"
         >
-          Book the Stage
+          @thenervebar
         </a>
 
         <button
@@ -107,11 +109,13 @@ export function Nav() {
           ))}
           <li>
             <a
-              href="#performers"
+              href={venue.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setOpen(false)}
               className="block py-2 text-[color:var(--color-nerve-hot)] font-semibold"
             >
-              Book the Stage →
+              @thenervebar →
             </a>
           </li>
         </ul>

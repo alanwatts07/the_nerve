@@ -3,7 +3,6 @@ import { Hero } from "./components/Hero";
 import { ThisWeek } from "./components/ThisWeek";
 import { About } from "./components/About";
 import { Upcoming } from "./components/Upcoming";
-import { Performers } from "./components/Performers";
 import { Visit } from "./components/Visit";
 import { Footer } from "./components/Footer";
 import { venue } from "@/lib/schedule";
@@ -12,7 +11,6 @@ const venueJsonLd = {
   "@context": "https://schema.org",
   "@type": "BarOrPub",
   name: venue.name,
-  url: "https://thenervehaverhill.com",
   telephone: venue.phone,
   email: venue.email,
   address: {
@@ -26,13 +24,16 @@ const venueJsonLd = {
   servesCuisine: [],
   priceRange: "$$",
   openingHoursSpecification: [
-    { "@type": "OpeningHoursSpecification", dayOfWeek: "Wednesday", opens: "17:00", closes: "00:00" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: "Thursday", opens: "19:00", closes: "01:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Wednesday", opens: "18:00", closes: "00:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Thursday", opens: "18:00", closes: "00:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "18:00", closes: "02:00" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "18:00", closes: "02:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "18:00", closes: "01:00" },
   ],
-  sameAs: [venue.instagram, venue.facebook, venue.tiktok],
+  sameAs: [venue.instagram],
 };
+
+// Re-render hourly so past events drop off the calendar without a redeploy.
+export const revalidate = 3600;
 
 export default function Page() {
   return (
@@ -43,7 +44,6 @@ export default function Page() {
         <ThisWeek />
         <About />
         <Upcoming />
-        <Performers />
         <Visit />
       </main>
       <Footer />

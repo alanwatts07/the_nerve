@@ -34,51 +34,16 @@ export function Footer() {
                 Instagram ↗
               </a>
             </li>
-            <li>
-              <a
-                href={venue.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[color:var(--color-nerve-hot)] transition-colors"
-              >
-                Facebook ↗
-              </a>
-            </li>
-            <li>
-              <a
-                href={venue.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[color:var(--color-nerve-hot)] transition-colors"
-              >
-                TikTok ↗
-              </a>
-            </li>
           </ul>
         </div>
 
         <div>
           <h4 className="text-xs uppercase tracking-widest text-[color:var(--color-ash)] mb-3">
-            Contact
+            Reach Us
           </h4>
-          <ul className="space-y-2 text-sm">
-            <li>
-              <a
-                href={venue.phoneHref}
-                className="hover:text-[color:var(--color-nerve-hot)] transition-colors"
-              >
-                {venue.phone}
-              </a>
-            </li>
-            <li>
-              <a
-                href={`mailto:${venue.email}`}
-                className="hover:text-[color:var(--color-nerve-hot)] transition-colors"
-              >
-                {venue.email}
-              </a>
-            </li>
-          </ul>
+          <p className="text-sm text-[color:var(--color-bone)]/80 max-w-xs">
+            DM us on Instagram for show updates, booking, and questions.
+          </p>
         </div>
       </div>
 

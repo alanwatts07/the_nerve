@@ -22,13 +22,6 @@ export function Visit() {
 
           <div className="space-y-4 mb-10">
             <a
-              href={venue.phoneHref}
-              className="flex items-center gap-3 text-[color:var(--color-bone)] hover:text-[color:var(--color-nerve-hot)] transition-colors"
-            >
-              <span className="text-[color:var(--color-nerve)]">📞</span>
-              <span className="font-mono">{venue.phone}</span>
-            </a>
-            <a
               href={venue.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -38,11 +31,13 @@ export function Visit() {
               Open in Google Maps
             </a>
             <a
-              href={`mailto:${venue.email}`}
+              href={venue.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-3 text-[color:var(--color-bone)] hover:text-[color:var(--color-nerve-hot)] transition-colors"
             >
-              <span className="text-[color:var(--color-nerve)]">✉</span>
-              {venue.email}
+              <span className="text-[color:var(--color-nerve)]">◎</span>
+              @thenervebar
             </a>
           </div>
 

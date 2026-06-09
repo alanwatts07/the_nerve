@@ -13,19 +13,16 @@ export const venue = {
   shortAddress: "101-103 Washington St, Haverhill, MA",
   phone: "(978) 555-0199",
   phoneHref: "tel:+19785550199",
-  email: "booking@thenervehaverhill.com",
+  email: "booking@thenervebar.com",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=101-103+Washington+Street+Haverhill+MA",
-  instagram: "https://instagram.com/thenervehaverhill",
-  facebook: "https://facebook.com/thenervehaverhill",
-  tiktok: "https://tiktok.com/@thenervehaverhill",
+  instagram: "https://instagram.com/thenervebar",
   hours: [
-    { day: "Mon – Tue", time: "Closed" },
-    { day: "Wednesday", time: "5 PM – 12 AM", note: "Bar only — no show" },
-    { day: "Thursday", time: "7 PM – 1 AM", note: "Open Mic" },
+    { day: "Sun – Tue", time: "Closed" },
+    { day: "Wednesday", time: "6 PM – 12 AM", note: "Bar Night — no show" },
+    { day: "Thursday", time: "6 PM – 12 AM", note: "Open Mic" },
     { day: "Friday", time: "6 PM – 2 AM", note: "Live Bands" },
-    { day: "Saturday", time: "6 PM – 2 AM", note: "Karaoke" },
-    { day: "Sunday", time: "Closed" },
+    { day: "Saturday", time: "6 PM – 1 AM", note: "Karaoke" },
   ] as Array<{ day: string; time: string; note?: string }>,
 };
 
@@ -34,9 +31,9 @@ export const thisWeek: WeeklyNight[] = [
     day: "Thursday",
     title: "Open Mic Night",
     blurb:
-      "Grab the mic. Songs, stand-up, spoken word — whatever hits. Sign-ups at 7.",
-    time: "Sign-ups 7 PM · Starts 8 PM",
-    feature: "Hosted by the house band",
+      "Grab the mic. Songs, stand-up, spoken word — whatever hits. Hosted by Johnny.",
+    time: "7 PM – 9 PM",
+    feature: "Hosted by Johnny",
   },
   {
     day: "Friday",
@@ -44,15 +41,15 @@ export const thisWeek: WeeklyNight[] = [
     blurb:
       "Rotating lineup of local and touring acts. Loud, late, and packed.",
     time: "Doors 8 PM · Music 9 PM",
-    feature: "This week: TBA — check the calendar",
+    feature: "Booking now — check back soon",
   },
   {
     day: "Saturday",
     title: "Karaoke",
     blurb:
-      "No shame, no judgment. Thousands of songs, cold drinks, full room.",
-    time: "9 PM – Close",
-    feature: "Hosted by DJ Switch",
+      "No shame, no judgment. Thousands of songs, cold drinks, full room. Hosted by DJMC.",
+    time: "8 PM – 12:45 AM",
+    feature: "Hosted by DJMC",
   },
 ];
 
@@ -62,56 +59,99 @@ export type Show = {
   act: string;
   type: "Live Band" | "Open Mic" | "Karaoke" | "Special";
   cover: string;
+  /** Band website / ticket page. Renders as the primary action button. */
+  website?: string;
+  /** Instagram profile or post. Renders as a secondary action button. */
+  instagram?: string;
+  /** Optional artist/host logo path under /public. Renders as a uniform thumb. */
+  logo?: string;
 };
 
-export const upcomingShows: Show[] = [
+const allShows: Show[] = [
   {
-    date: "2026-04-17",
-    dateLabel: "Fri · Apr 17",
-    act: "Saints of the Strip",
-    type: "Live Band",
-    cover: "$10 at the door",
-  },
-  {
-    date: "2026-04-18",
-    dateLabel: "Sat · Apr 18",
-    act: "Karaoke w/ DJ Switch",
-    type: "Karaoke",
-    cover: "No cover",
-  },
-  {
-    date: "2026-04-23",
-    dateLabel: "Thu · Apr 23",
-    act: "Open Mic Night",
+    date: "2026-05-28",
+    dateLabel: "Thu · May 28",
+    act: "Open Mic w/ Johnny",
     type: "Open Mic",
-    cover: "No cover",
+    cover: "No cover · 7–9 PM",
   },
   {
-    date: "2026-04-24",
-    dateLabel: "Fri · Apr 24",
-    act: "Blackout Radio + The Westbound",
-    type: "Live Band",
-    cover: "$12 at the door",
-  },
-  {
-    date: "2026-04-25",
-    dateLabel: "Sat · Apr 25",
-    act: "Karaoke w/ DJ Switch",
+    date: "2026-05-30",
+    dateLabel: "Sat · May 30",
+    act: "Karaoke w/ DJMC",
     type: "Karaoke",
-    cover: "No cover",
+    cover: "No cover · 8 PM – 12:45 AM",
+    website: "https://kara.mattcorwin.dev",
+    logo: "/djmc-logo.png",
   },
   {
-    date: "2026-05-01",
-    dateLabel: "Fri · May 1",
-    act: "Hollow Coast",
-    type: "Live Band",
-    cover: "$10 at the door",
+    date: "2026-06-04",
+    dateLabel: "Thu · Jun 4",
+    act: "Open Mic w/ Johnny",
+    type: "Open Mic",
+    cover: "No cover · 7–9 PM",
   },
   {
-    date: "2026-05-08",
-    dateLabel: "Fri · May 8",
-    act: "Ghost Signal + support",
-    type: "Live Band",
-    cover: "$15 · tickets online",
+    date: "2026-06-06",
+    dateLabel: "Sat · Jun 6",
+    act: "Karaoke w/ DJMC",
+    type: "Karaoke",
+    cover: "No cover · 8 PM – 12:45 AM",
+    website: "https://kara.mattcorwin.dev",
+    logo: "/djmc-logo.png",
+  },
+  {
+    date: "2026-06-11",
+    dateLabel: "Thu · Jun 11",
+    act: "Open Mic w/ Johnny",
+    type: "Open Mic",
+    cover: "No cover · 7–9 PM",
+  },
+  {
+    date: "2026-06-13",
+    dateLabel: "Sat · Jun 13",
+    act: "Karaoke w/ DJMC",
+    type: "Karaoke",
+    cover: "No cover · 8 PM – 12:45 AM",
+    website: "https://kara.mattcorwin.dev",
+    logo: "/djmc-logo.png",
+  },
+  {
+    date: "2026-06-18",
+    dateLabel: "Thu · Jun 18",
+    act: "Open Mic w/ Johnny",
+    type: "Open Mic",
+    cover: "No cover · 7–9 PM",
+  },
+  {
+    date: "2026-06-20",
+    dateLabel: "Sat · Jun 20",
+    act: "Rotten Apple — Alice in Chains Tribute",
+    type: "Special",
+    cover: "$20 advance · $25 at the door · 8 PM",
+    website: "https://www.rottenapple-usa.com",
+    instagram: "https://instagram.com/rottenapple_usa",
+    logo: "/rotten-apple.jpg",
   },
 ];
+
+/**
+ * Today's date as a "YYYY-MM-DD" string in the venue's local time (America/New_York),
+ * so the cutoff flips at local midnight rather than UTC midnight.
+ */
+function todayLocalISO(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+  }).format(new Date());
+}
+
+/**
+ * Shows on or after today, in chronological order. Past events drop off
+ * automatically. `date` is "YYYY-MM-DD", so a lexicographic compare is correct.
+ */
+export function getUpcomingShows(): Show[] {
+  const today = todayLocalISO();
+  return allShows
+    .filter((show) => show.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date));
+}

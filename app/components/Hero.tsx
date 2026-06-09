@@ -32,7 +32,8 @@ export function Hero() {
           Downtown Haverhill's <span className="neon-text">Stage.</span>
         </p>
         <p className="max-w-xl mx-auto text-[color:var(--color-bone)]/75 mb-10">
-          Open mic Thursdays. Live bands Fridays. Karaoke Saturdays.
+          Open Wednesday through Saturday. Open mic Thursdays, live bands
+          Fridays, karaoke Saturdays.
         </p>
 
         <div className="flex flex-wrap gap-4 justify-center">
@@ -51,8 +52,9 @@ export function Hero() {
           </a>
         </div>
 
-        <div className="mt-20 grid grid-cols-3 gap-4 max-w-md mx-auto">
+        <div className="mt-20 grid grid-cols-4 gap-4 max-w-md mx-auto">
           {[
+            { label: "Wed", sub: "Bar Night" },
             { label: "Thu", sub: "Open Mic" },
             { label: "Fri", sub: "Live Bands" },
             { label: "Sat", sub: "Karaoke" },
