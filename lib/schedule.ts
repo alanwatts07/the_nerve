@@ -9,13 +9,13 @@ export type WeeklyNight = {
 export const venue = {
   name: "The Nerve",
   tagline: "Downtown Haverhill's stage.",
-  address: "101-103 Washington Street, Haverhill, MA 01832",
-  shortAddress: "101-103 Washington St, Haverhill, MA",
+  address: "103 Washington Street, Haverhill, MA 01832",
+  shortAddress: "103 Washington St, Haverhill, MA",
   phone: "(978) 555-0199",
   phoneHref: "tel:+19785550199",
   email: "booking@thenervebar.com",
   mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=101-103+Washington+Street+Haverhill+MA",
+    "https://www.google.com/maps/search/?api=1&query=103+Washington+Street+Haverhill+MA",
   instagram: "https://instagram.com/thenervebar",
   hours: [
     { day: "Sun – Tue", time: "Closed" },
@@ -67,65 +67,42 @@ export type Show = {
   logo?: string;
 };
 
-const allShows: Show[] = [
+/** A residency that repeats every week on a fixed weekday. */
+type RecurringNight = Omit<Show, "date" | "dateLabel"> & {
+  /** 0 = Sunday … 6 = Saturday. */
+  weekday: number;
+};
+
+/**
+ * The weekly residencies. These auto-fill into the calendar — no need to add
+ * dated rows by hand. A {@link specialShows} entry on the same date overrides
+ * the residency for that day (e.g. a touring band bumps DJMC's karaoke).
+ */
+const recurringNights: RecurringNight[] = [
   {
-    date: "2026-05-28",
-    dateLabel: "Thu · May 28",
+    weekday: 4, // Thursday
     act: "Open Mic w/ Johnny",
     type: "Open Mic",
     cover: "No cover · 7–9 PM",
   },
   {
-    date: "2026-05-30",
-    dateLabel: "Sat · May 30",
+    weekday: 6, // Saturday
     act: "Karaoke w/ DJMC",
     type: "Karaoke",
     cover: "No cover · 8 PM – 12:45 AM",
     website: "https://kara.mattcorwin.dev",
     logo: "/djmc-logo.png",
   },
-  {
-    date: "2026-06-04",
-    dateLabel: "Thu · Jun 4",
-    act: "Open Mic w/ Johnny",
-    type: "Open Mic",
-    cover: "No cover · 7–9 PM",
-  },
-  {
-    date: "2026-06-06",
-    dateLabel: "Sat · Jun 6",
-    act: "Karaoke w/ DJMC",
-    type: "Karaoke",
-    cover: "No cover · 8 PM – 12:45 AM",
-    website: "https://kara.mattcorwin.dev",
-    logo: "/djmc-logo.png",
-  },
-  {
-    date: "2026-06-11",
-    dateLabel: "Thu · Jun 11",
-    act: "Open Mic w/ Johnny",
-    type: "Open Mic",
-    cover: "No cover · 7–9 PM",
-  },
-  {
-    date: "2026-06-13",
-    dateLabel: "Sat · Jun 13",
-    act: "Karaoke w/ DJMC",
-    type: "Karaoke",
-    cover: "No cover · 8 PM – 12:45 AM",
-    website: "https://kara.mattcorwin.dev",
-    logo: "/djmc-logo.png",
-  },
-  {
-    date: "2026-06-18",
-    dateLabel: "Thu · Jun 18",
-    act: "Open Mic w/ Johnny",
-    type: "Open Mic",
-    cover: "No cover · 7–9 PM",
-  },
+];
+
+/**
+ * One-off shows. A special on a given date REPLACES any residency that would
+ * otherwise land on that date. `dateLabel` is generated, so only the data
+ * fields are needed here.
+ */
+const specialShows: Array<Omit<Show, "dateLabel">> = [
   {
     date: "2026-06-20",
-    dateLabel: "Sat · Jun 20",
     act: "Rotten Apple — Alice in Chains Tribute",
     type: "Special",
     cover: "$20 advance · $25 at the door · 8 PM",
@@ -135,9 +112,12 @@ const allShows: Show[] = [
   },
 ];
 
+/** How far ahead the calendar fills with recurring nights. */
+const HORIZON_MONTHS = 2;
+
 /**
- * Today's date as a "YYYY-MM-DD" string in the venue's local time (America/New_York),
- * so the cutoff flips at local midnight rather than UTC midnight.
+ * Today's date as a "YYYY-MM-DD" string in the venue's local time
+ * (America/New_York), so the cutoff flips at local midnight, not UTC midnight.
  */
 function todayLocalISO(): string {
   return new Intl.DateTimeFormat("en-CA", {
@@ -145,13 +125,48 @@ function todayLocalISO(): string {
   }).format(new Date());
 }
 
+/** "Thu · Jun 4" for a UTC-anchored date. */
+function formatDateLabel(date: Date): string {
+  const weekday = new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
+    timeZone: "UTC",
+  }).format(date);
+  const month = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    timeZone: "UTC",
+  }).format(date);
+  return `${weekday} · ${month} ${date.getUTCDate()}`;
+}
+
 /**
- * Shows on or after today, in chronological order. Past events drop off
- * automatically. `date` is "YYYY-MM-DD", so a lexicographic compare is correct.
+ * Every show from today through {@link HORIZON_MONTHS} months out, in
+ * chronological order: recurring residencies expanded date-by-date, with
+ * {@link specialShows} overriding the residency on any shared date. Past
+ * events fall off automatically.
  */
 export function getUpcomingShows(): Show[] {
-  const today = todayLocalISO();
-  return allShows
-    .filter((show) => show.date >= today)
-    .sort((a, b) => a.date.localeCompare(b.date));
+  const [y, m, d] = todayLocalISO().split("-").map(Number);
+  // Anchor everything at UTC midnight so weekday/label math is DST-immune.
+  const cursor = new Date(Date.UTC(y, m - 1, d));
+  const end = new Date(Date.UTC(y, m - 1 + HORIZON_MONTHS, d));
+
+  const specialsByDate = new Map(specialShows.map((s) => [s.date, s]));
+  const shows: Show[] = [];
+
+  while (cursor <= end) {
+    const iso = cursor.toISOString().slice(0, 10);
+    const special = specialsByDate.get(iso);
+    if (special) {
+      shows.push({ ...special, dateLabel: formatDateLabel(cursor) });
+    } else {
+      const night = recurringNights.find((n) => n.weekday === cursor.getUTCDay());
+      if (night) {
+        const { weekday: _weekday, ...rest } = night;
+        shows.push({ ...rest, date: iso, dateLabel: formatDateLabel(cursor) });
+      }
+    }
+    cursor.setUTCDate(cursor.getUTCDate() + 1);
+  }
+
+  return shows.sort((a, b) => a.date.localeCompare(b.date));
 }

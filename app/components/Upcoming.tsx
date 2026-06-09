@@ -24,7 +24,7 @@ export function Upcoming() {
         name: venue.name,
         address: {
           "@type": "PostalAddress",
-          streetAddress: "101-103 Washington Street",
+          streetAddress: "103 Washington Street",
           addressLocality: "Haverhill",
           addressRegion: "MA",
           postalCode: "01832",

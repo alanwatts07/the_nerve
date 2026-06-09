@@ -81,7 +81,7 @@ export function Visit() {
         <div className="relative min-h-[420px] border border-white/10">
           <iframe
             title="Map to The Nerve"
-            src="https://www.google.com/maps?q=101-103+Washington+Street+Haverhill+MA&output=embed"
+            src="https://www.google.com/maps?q=103+Washington+Street+Haverhill+MA&output=embed"
             className="absolute inset-0 w-full h-full grayscale-[0.9] contrast-125"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
