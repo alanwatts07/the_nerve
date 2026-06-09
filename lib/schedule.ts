@@ -48,7 +48,7 @@ export const thisWeek: WeeklyNight[] = [
     title: "Karaoke",
     blurb:
       "No shame, no judgment. Thousands of songs, cold drinks, full room. Hosted by DJMC.",
-    time: "8 PM – 12:45 AM",
+    time: "9:30 PM – 12:45 AM",
     feature: "Hosted by DJMC",
   },
 ];
@@ -89,7 +89,7 @@ const recurringNights: RecurringNight[] = [
     weekday: 6, // Saturday
     act: "Karaoke w/ DJMC",
     type: "Karaoke",
-    cover: "No cover · 8 PM – 12:45 AM",
+    cover: "No cover · 9:30 PM – 12:45 AM",
     website: "https://kara.mattcorwin.dev",
     logo: "/djmc-logo.png",
   },
