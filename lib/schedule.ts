@@ -40,7 +40,7 @@ export const thisWeek: WeeklyNight[] = [
     title: "Live Bands",
     blurb:
       "Rotating lineup of local and touring acts. Loud, late, and packed.",
-    time: "Doors 8 PM · Music 9 PM",
+    time: "Bar opens 6 PM · Music 8–10 PM",
     feature: "Booking now — check back soon",
   },
   {
