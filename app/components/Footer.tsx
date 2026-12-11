@@ -48,14 +48,13 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row gap-4 sm:items-center justify-between text-xs text-[color:var(--color-ash)]">
-          <span>© {year} The Nerve. All rights reserved.</span>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-6 flex flex-col items-center gap-4 text-center text-xs text-[color:var(--color-ash)]">
           {/* Builder credit: who made this site, and where to get one. */}
           <a
             href="https://webbymatt.com/work"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-3 rounded-2xl border border-violet-400/25 bg-[#0c0919] px-3.5 py-2.5 no-underline transition-colors hover:border-violet-300/60 self-start sm:self-auto"
+            className="group flex items-center gap-3 rounded-2xl border border-violet-400/25 bg-[#0c0919] px-3.5 py-2.5 no-underline transition-colors hover:border-violet-300/60"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/webbymatt-mark.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
@@ -69,6 +68,7 @@ export function Footer() {
               Get one built →
             </span>
           </a>
+          <span>© {year} The Nerve. All rights reserved.</span>
         </div>
       </div>
     </footer>
