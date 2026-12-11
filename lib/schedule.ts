@@ -21,7 +21,7 @@ export const venue = {
   instagram: "https://instagram.com/thenervebar",
   hours: [
     { day: "Sun – Wed", time: "Closed" },
-    { day: "Thursday", time: "6 PM – 1 AM", note: "Booking acts" },
+    { day: "Thursday", time: "6 PM – 12 AM", note: "Booking acts" },
     { day: "Friday", time: "6 PM – 2 AM", note: "Live music" },
     { day: "Saturday", time: "6 PM – 1 AM", note: "Karaoke" },
   ] as Array<{ day: string; time: string; note?: string }>,
@@ -36,7 +36,7 @@ export const thisWeek: WeeklyNight[] = [
     title: "Your Night Here",
     blurb:
       "Acoustic sets, songwriters, comedy, small bands. Thursdays are open for booking: pitch us a night.",
-    time: "Bar opens 6 PM · Music 9 PM – 1 AM",
+    time: "Open 6 PM – 12 AM",
     feature: "Booking now",
     booking: true,
   },

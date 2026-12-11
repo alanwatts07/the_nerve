@@ -57,7 +57,7 @@ export function Performers() {
             <ul className="space-y-3 pt-2">
               {[
                 ["Stage, lights and sound", "A real stage with a PA, monitors and stage lighting."],
-                ["Thursday to Saturday", "Bar opens 6 PM. Music runs 9 PM to 1 AM."],
+                ["Thursday to Saturday", "Thursdays 6 PM to midnight. Fridays and Saturdays, music 9 PM to 1 AM."],
                 ["Bring your people", "Tell us roughly how many come out to see you."],
               ].map(([t, d]) => (
                 <li key={t} className="flex gap-3">
