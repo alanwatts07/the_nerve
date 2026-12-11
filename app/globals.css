@@ -95,18 +95,7 @@
     animation: pulse-slow 3.2s ease-in-out infinite;
   }
 
-  /* The hanging logo sign: a slow, small sway from the wires. */
-  @keyframes sign-swing {
-    0%, 100% { transform: rotate(-1.2deg); }
-    50% { transform: rotate(1.2deg); }
-  }
-
-  .sign-swing {
-    transform-origin: 50% -40vh;
-    animation: sign-swing 7s ease-in-out infinite;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .sign-swing, .animate-flicker, .animate-pulse-slow { animation: none; }
+    .animate-flicker, .animate-pulse-slow { animation: none; }
   }
 }

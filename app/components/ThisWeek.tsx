@@ -16,8 +16,8 @@ export function ThisWeek() {
             </h2>
           </div>
           <p className="max-w-sm text-[color:var(--color-ash)]">
-            Karaoke every Saturday. Thursdays and Fridays are open for
-            bands and performers:{" "}
+            Karaoke Saturdays. Thursdays and Fridays are open for bands and
+            performers, and Saturdays can be too:{" "}
             <a href="#play" className="text-[color:var(--color-nerve-hot)] underline underline-offset-4">
               book a night
             </a>
