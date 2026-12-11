@@ -5,9 +5,22 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-[100svh] flex items-center overflow-hidden bg-black"
+      className="relative md:min-h-[100svh] flex flex-col md:flex-row md:items-center overflow-hidden bg-black"
     >
-      {/* The real storefront: wide shot on larger screens, upright shot on phones. */}
+      {/* Phones: the whole storefront as a banner strip across the top, the logo just under it. */}
+      <div className="md:hidden relative w-full aspect-[4/3] mt-14">
+        <Image
+          src="/photos/storefront-wide.webp"
+          alt="The Nerve's storefront on Washington Street at night"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[60%_50%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black" />
+      </div>
+
+      {/* Larger screens: the storefront fills the background. */}
       <Image
         src="/photos/storefront-wide.webp"
         alt=""
@@ -16,29 +29,21 @@ export function Hero() {
         sizes="100vw"
         className="hidden md:block object-cover object-[70%_45%] opacity-75"
       />
-      <Image
-        src="/photos/storefront-tall.webp"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="md:hidden object-cover object-[45%_50%] opacity-50"
-      />
       {/* Dark on the left behind the words, clearing to the right so the storefront shows. */}
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-b md:bg-gradient-to-r from-black/85 via-black/55 md:via-black/45 to-black/30 md:to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-40 pointer-events-none bg-gradient-to-b from-transparent to-[color:var(--color-ink)]" />
+      <div className="hidden md:block absolute inset-0 pointer-events-none bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
+      <div className="hidden md:block absolute inset-x-0 bottom-0 h-40 pointer-events-none bg-gradient-to-b from-transparent to-[color:var(--color-ink)]" />
       <div className="absolute -top-40 -left-40 w-[40rem] h-[40rem] rounded-full bg-[color:var(--color-nerve)]/10 blur-[160px] pointer-events-none animate-pulse-slow" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full pt-24 pb-20 text-center md:text-left">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full -mt-24 md:mt-0 pt-0 md:pt-24 pb-16 md:pb-20 text-center md:text-left">
         <div className="md:max-w-xl">
-        <div className="flex justify-center md:justify-start mb-8">
+        <div className="flex justify-center md:justify-start mb-6 md:mb-8">
           <Image
             src="/nerve.png"
             alt="The Nerve"
             width={480}
             height={480}
             priority
-            className="animate-flicker w-[48vw] max-w-[240px] md:max-w-[260px] h-auto drop-shadow-[0_0_60px_rgba(255,31,61,0.6)]"
+            className="animate-flicker w-[40vw] max-w-[180px] md:max-w-[260px] h-auto drop-shadow-[0_0_60px_rgba(255,31,61,0.6)]"
           />
         </div>
 
@@ -93,7 +98,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-[color:var(--color-bone)]/50 text-xs uppercase tracking-[0.3em] animate-pulse-slow">
+      <div className="hidden md:block absolute bottom-6 left-1/2 -translate-x-1/2 text-[color:var(--color-bone)]/50 text-xs uppercase tracking-[0.3em] animate-pulse-slow">
         Scroll ↓
       </div>
     </section>
