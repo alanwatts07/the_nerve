@@ -2,8 +2,11 @@ import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
 import { ThisWeek } from "./components/ThisWeek";
 import { About } from "./components/About";
+import { OnStage } from "./components/OnStage";
+import { TheRoom } from "./components/TheRoom";
 import { Upcoming } from "./components/Upcoming";
 import { Visit } from "./components/Visit";
+import { Performers } from "./components/Performers";
 import { Footer } from "./components/Footer";
 import { venue } from "@/lib/schedule";
 
@@ -11,8 +14,8 @@ const venueJsonLd = {
   "@context": "https://schema.org",
   "@type": "BarOrPub",
   name: venue.name,
-  telephone: venue.phone,
-  email: venue.email,
+  // No telephone or email here: venue.phone and venue.email are still placeholders (555 number). Add them back
+  // once the real ones are confirmed, so Google doesn't show a fake number.
   address: {
     "@type": "PostalAddress",
     streetAddress: "103 Washington Street",
@@ -24,7 +27,6 @@ const venueJsonLd = {
   servesCuisine: [],
   priceRange: "$$",
   openingHoursSpecification: [
-    { "@type": "OpeningHoursSpecification", dayOfWeek: "Wednesday", opens: "18:00", closes: "00:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Thursday", opens: "18:00", closes: "00:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "18:00", closes: "02:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "18:00", closes: "01:00" },
@@ -42,8 +44,11 @@ export default function Page() {
       <main>
         <Hero />
         <ThisWeek />
+        <OnStage />
         <About />
+        <TheRoom />
         <Upcoming />
+        <Performers />
         <Visit />
       </main>
       <Footer />

@@ -72,8 +72,7 @@ export function Visit() {
               ))}
             </dl>
             <p className="text-xs text-[color:var(--color-ash)] mt-3">
-              Bar hours only. 21+ after 9 PM. Wednesdays are low-key — no show,
-              just drinks.
+              Bar hours only. 21+ after 9 PM.
             </p>
           </div>
         </div>

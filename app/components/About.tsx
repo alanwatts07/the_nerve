@@ -22,14 +22,14 @@ export function About() {
               the sound.
             </p>
             <p>
-              We host Haverhill's open mic on Thursdays, local and touring bands
-              on Fridays, and the loudest karaoke in the Merrimack Valley on
-              Saturdays. Whether you're stepping on stage for the first time or
-              the hundredth, we save you a spot at the mic.
+              Saturdays belong to the loudest karaoke in the Merrimack Valley.
+              Thursdays and Fridays are for live music, and we&apos;re booking
+              local and touring acts now. Whether you&apos;re stepping on stage
+              for the first time or the hundredth, there&apos;s a spot for you.
             </p>
             <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/5">
               <Stat n="3" label="Nights a week" />
-              <Stat n="200+" label="Acts a year" />
+              <Stat n="Sat" label="Karaoke, every week" />
               <Stat n="1" label="Washington St." />
             </div>
           </div>

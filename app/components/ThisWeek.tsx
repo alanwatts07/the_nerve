@@ -16,7 +16,12 @@ export function ThisWeek() {
             </h2>
           </div>
           <p className="max-w-sm text-[color:var(--color-ash)]">
-            Every week, every time. Show up, stay late.
+            Karaoke every Saturday. Thursdays and Fridays are open for
+            bands and performers:{" "}
+            <a href="#play" className="text-[color:var(--color-nerve-hot)] underline underline-offset-4">
+              book a night
+            </a>
+            .
           </p>
         </div>
 
@@ -53,6 +58,14 @@ export function ThisWeek() {
                   <dd className="text-[color:var(--color-bone)]">{night.feature}</dd>
                 </div>
               </dl>
+              {night.booking && (
+                <a
+                  href="#play"
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-[color:var(--color-nerve-hot)] hover:text-[color:var(--color-bone)] transition-colors"
+                >
+                  Play this night <span aria-hidden>→</span>
+                </a>
+              )}
             </article>
           ))}
         </div>

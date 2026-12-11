@@ -4,6 +4,8 @@ export type WeeklyNight = {
   blurb: string;
   time: string;
   feature: string;
+  /** Still looking for acts: the card links to the sign-up form. */
+  booking?: boolean;
 };
 
 export const venue = {
@@ -18,30 +20,34 @@ export const venue = {
     "https://www.google.com/maps/search/?api=1&query=103+Washington+Street+Haverhill+MA",
   instagram: "https://instagram.com/thenervebar",
   hours: [
-    { day: "Sun – Tue", time: "Closed" },
-    { day: "Wednesday", time: "6 PM – 12 AM", note: "Bar Night — no show" },
-    { day: "Thursday", time: "6 PM – 12 AM", note: "Open Mic" },
-    { day: "Friday", time: "6 PM – 2 AM", note: "Live Bands" },
+    { day: "Sun – Wed", time: "Closed" },
+    { day: "Thursday", time: "6 PM – 12 AM", note: "Booking acts" },
+    { day: "Friday", time: "6 PM – 2 AM", note: "Live music" },
     { day: "Saturday", time: "6 PM – 1 AM", note: "Karaoke" },
   ] as Array<{ day: string; time: string; note?: string }>,
 };
 
+/** Bands that have already played The Nerve. Shown as "Who's played here". */
+export const pastActs = ["Prospect Hill", "Slip Biscuit", "The Hard Passes", "Hell on Heels", "Rotten Apple"];
+
 export const thisWeek: WeeklyNight[] = [
   {
     day: "Thursday",
-    title: "Open Mic Night",
+    title: "Your Night Here",
     blurb:
-      "Grab the mic. Songs, stand-up, spoken word — whatever hits. Hosted by Johnny.",
-    time: "7 PM – 9 PM",
-    feature: "Hosted by Johnny",
+      "Acoustic sets, songwriters, comedy, small bands. Thursdays are open for booking: pitch us a night.",
+    time: "Bar opens 6 PM",
+    feature: "Booking now",
+    booking: true,
   },
   {
     day: "Friday",
     title: "Live Bands",
     blurb:
-      "Rotating lineup of local and touring acts. Loud, late, and packed.",
+      "Local and touring bands on a full stage with lights and sound. We're filling Fridays now.",
     time: "Bar opens 6 PM · Music 8–10 PM",
-    feature: "Booking now — check back soon",
+    feature: "Booking now",
+    booking: true,
   },
   {
     day: "Saturday",
@@ -79,12 +85,6 @@ type RecurringNight = Omit<Show, "date" | "dateLabel"> & {
  * the residency for that day (e.g. a touring band bumps DJMC's karaoke).
  */
 const recurringNights: RecurringNight[] = [
-  {
-    weekday: 4, // Thursday
-    act: "Open Mic w/ Johnny",
-    type: "Open Mic",
-    cover: "No cover · 7–9 PM",
-  },
   {
     weekday: 6, // Saturday
     act: "Karaoke w/ DJMC",
