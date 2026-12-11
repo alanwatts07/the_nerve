@@ -4,6 +4,7 @@ import { getUpcomingShows, nextKaraokeTime, thisWeek, venue } from "@/lib/schedu
 const typeStyles: Record<string, string> = {
   "Live Band": "text-[color:var(--color-nerve)] border-[color:var(--color-nerve)]/50",
   Karaoke: "text-violet-300 border-violet-300/40",
+  "DJ Set": "text-amber-300 border-amber-300/40",
   Special: "text-emerald-300 border-emerald-300/40",
 };
 

@@ -21,7 +21,7 @@ export const venue = {
   instagram: "https://instagram.com/thenervebar",
   hours: [
     { day: "Sun – Wed", time: "Closed" },
-    { day: "Thursday", time: "6 PM – 12 AM", note: "Booking acts" },
+    { day: "Thursday", time: "6 PM – 1 AM", note: "Booking acts" },
     { day: "Friday", time: "6 PM – 2 AM", note: "Live music" },
     { day: "Saturday", time: "6 PM – 1 AM", note: "Karaoke" },
   ] as Array<{ day: string; time: string; note?: string }>,
@@ -36,7 +36,7 @@ export const thisWeek: WeeklyNight[] = [
     title: "Your Night Here",
     blurb:
       "Acoustic sets, songwriters, comedy, small bands. Thursdays are open for booking: pitch us a night.",
-    time: "Bar opens 6 PM",
+    time: "Bar opens 6 PM · Music 9 PM – 1 AM",
     feature: "Booking now",
     booking: true,
   },
@@ -45,7 +45,7 @@ export const thisWeek: WeeklyNight[] = [
     title: "Live Bands",
     blurb:
       "Local and touring bands on a full stage with lights and sound. We're filling Fridays now.",
-    time: "Bar opens 6 PM · Music 8–10 PM",
+    time: "Bar opens 6 PM · Music 9 PM – 1 AM",
     feature: "Booking now",
     booking: true,
   },
@@ -63,7 +63,7 @@ export type Show = {
   date: string;
   dateLabel: string;
   act: string;
-  type: "Live Band" | "Open Mic" | "Karaoke" | "Special";
+  type: "Live Band" | "DJ Set" | "Karaoke" | "Special";
   cover: string;
   /** Band website / ticket page. Renders as the primary action button. */
   website?: string;
@@ -102,6 +102,7 @@ const karaokeFallback: RecurringNight = {
 };
 
 type FeedEvent = {
+  venue: string;
   date: string;
   startLabel: string;
   endLabel: string;
@@ -118,11 +119,12 @@ async function karaokeFromFeed(): Promise<Array<Omit<Show, "dateLabel">> | null>
     if (!res.ok) return null;
     const { events } = (await res.json()) as { events: FeedEvent[] };
     return events
-      .filter((e) => !e.postponed)
+      // Only karaoke nights at The Nerve. The feed is already filtered to this venue; check again here anyway.
+      .filter((e) => /nerve/i.test(e.venue) && e.kind === "karaoke" && !e.postponed)
       .map((e) => ({
         date: e.date,
         act: e.title ?? `${e.kindLabel} w/ DJMC`,
-        type: e.kind === "karaoke" ? "Karaoke" : "Special",
+        type: "Karaoke" as const,
         cover: `No cover · ${e.startLabel} – ${e.endLabel}`,
         website: "https://kara.mattcorwin.dev",
         logo: "/djmc-logo.png",
@@ -145,6 +147,12 @@ export async function nextKaraokeTime(): Promise<string | null> {
  * fields are needed here.
  */
 const specialShows: Array<Omit<Show, "dateLabel">> = [
+  {
+    date: "2026-12-11",
+    act: "DJ Danny Jones",
+    type: "DJ Set",
+    cover: "9 PM – 1 AM",
+  },
   {
     date: "2026-06-20",
     act: "Rotten Apple — Alice in Chains Tribute",
