@@ -54,7 +54,7 @@ export const thisWeek: WeeklyNight[] = [
     title: "Karaoke",
     blurb:
       "No shame, no judgment. Thousands of songs, cold drinks, full room. Hosted by DJMC.",
-    time: "9:30 PM – 12:45 AM",
+    time: "9 PM – 12 AM",
     feature: "Hosted by DJMC",
   },
 ];
@@ -84,16 +84,60 @@ type RecurringNight = Omit<Show, "date" | "dateLabel"> & {
  * dated rows by hand. A {@link specialShows} entry on the same date overrides
  * the residency for that day (e.g. a touring band bumps DJMC's karaoke).
  */
-const recurringNights: RecurringNight[] = [
-  {
-    weekday: 6, // Saturday
-    act: "Karaoke w/ DJMC",
-    type: "Karaoke",
-    cover: "No cover · 9:30 PM – 12:45 AM",
-    website: "https://kara.mattcorwin.dev",
-    logo: "/djmc-logo.png",
-  },
-];
+const recurringNights: RecurringNight[] = [];
+
+/**
+ * DJMC's karaoke nights come live from the karaoke app's schedule (kara.mattcorwin.dev/api/schedule), so a
+ * cancelled, moved or extra night shows up here without editing this site. If the feed can't be reached, the
+ * calendar falls back to this weekly Saturday night.
+ */
+const KARAOKE_FEED = "https://kara.mattcorwin.dev/api/schedule?venue=nerve&count=12";
+const karaokeFallback: RecurringNight = {
+  weekday: 6, // Saturday
+  act: "Karaoke w/ DJMC",
+  type: "Karaoke",
+  cover: "No cover · 9 PM – 12 AM",
+  website: "https://kara.mattcorwin.dev",
+  logo: "/djmc-logo.png",
+};
+
+type FeedEvent = {
+  date: string;
+  startLabel: string;
+  endLabel: string;
+  kind: string;
+  kindLabel: string;
+  title: string | null;
+  postponed: boolean;
+};
+
+/** The karaoke app's upcoming nights at The Nerve as calendar rows, or null if the feed is unreachable. */
+async function karaokeFromFeed(): Promise<Array<Omit<Show, "dateLabel">> | null> {
+  try {
+    const res = await fetch(KARAOKE_FEED, { next: { revalidate: 600 } });
+    if (!res.ok) return null;
+    const { events } = (await res.json()) as { events: FeedEvent[] };
+    return events
+      .filter((e) => !e.postponed)
+      .map((e) => ({
+        date: e.date,
+        act: e.title ?? `${e.kindLabel} w/ DJMC`,
+        type: e.kind === "karaoke" ? "Karaoke" : "Special",
+        cover: `No cover · ${e.startLabel} – ${e.endLabel}`,
+        website: "https://kara.mattcorwin.dev",
+        logo: "/djmc-logo.png",
+      }));
+  } catch {
+    return null;
+  }
+}
+
+/** "9 PM – 12 AM" for the next karaoke night, for the Saturday card. Null if unknown. */
+export async function nextKaraokeTime(): Promise<string | null> {
+  const nights = await karaokeFromFeed();
+  const k = nights?.find((n) => n.type === "Karaoke");
+  return k ? k.cover.replace("No cover · ", "") : null;
+}
 
 /**
  * One-off shows. A special on a given date REPLACES any residency that would
@@ -144,7 +188,10 @@ function formatDateLabel(date: Date): string {
  * {@link specialShows} overriding the residency on any shared date. Past
  * events fall off automatically.
  */
-export function getUpcomingShows(): Show[] {
+export async function getUpcomingShows(): Promise<Show[]> {
+  const feed = await karaokeFromFeed();
+  const residencies = feed ? recurringNights : [...recurringNights, karaokeFallback];
+  const feedByDate = new Map((feed ?? []).map((k) => [k.date, k]));
   const [y, m, d] = todayLocalISO().split("-").map(Number);
   // Anchor everything at UTC midnight so weekday/label math is DST-immune.
   const cursor = new Date(Date.UTC(y, m - 1, d));
@@ -159,8 +206,11 @@ export function getUpcomingShows(): Show[] {
     if (special) {
       shows.push({ ...special, dateLabel: formatDateLabel(cursor) });
     } else {
-      const night = recurringNights.find((n) => n.weekday === cursor.getUTCDay());
-      if (night) {
+      const fromFeed = feedByDate.get(iso);
+      const night = residencies.find((n) => n.weekday === cursor.getUTCDay());
+      if (fromFeed) {
+        shows.push({ ...fromFeed, dateLabel: formatDateLabel(cursor) });
+      } else if (night) {
         const { weekday: _weekday, ...rest } = night;
         shows.push({ ...rest, date: iso, dateLabel: formatDateLabel(cursor) });
       }

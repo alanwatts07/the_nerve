@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getUpcomingShows, thisWeek, venue } from "@/lib/schedule";
+import { getUpcomingShows, nextKaraokeTime, thisWeek, venue } from "@/lib/schedule";
 
 const typeStyles: Record<string, string> = {
   "Live Band": "text-[color:var(--color-nerve)] border-[color:var(--color-nerve)]/50",
@@ -11,8 +11,8 @@ const typeStyles: Record<string, string> = {
 const SHOW_COUNT = 6;
 
 // Weekly nights on one side, the next few dated events on the other: one compact section.
-export function Schedule() {
-  const upcomingShows = getUpcomingShows();
+export async function Schedule() {
+  const [upcomingShows, karaokeTime] = await Promise.all([getUpcomingShows(), nextKaraokeTime()]);
   const nextShows = upcomingShows.slice(0, SHOW_COUNT);
 
   const eventsJsonLd = {
@@ -73,7 +73,9 @@ export function Schedule() {
                 </div>
                 <div className="font-semibold">{night.title}</div>
                 <p className="text-sm text-[color:var(--color-bone)]/65 leading-relaxed mt-1">{night.blurb}</p>
-                <p className="text-xs font-mono text-[color:var(--color-ash)] mt-2">{night.time}</p>
+                <p className="text-xs font-mono text-[color:var(--color-ash)] mt-2">
+                  {night.day === "Saturday" && karaokeTime ? karaokeTime : night.time}
+                </p>
               </li>
             ))}
           </ul>
