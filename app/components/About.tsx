@@ -30,7 +30,7 @@ export function About() {
             <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/5">
               <Stat n="3" label="Nights a week" />
               <Stat n="Sat" label="Karaoke, every week" />
-              <Stat n="1" label="Washington St." />
+              <Stat n="103" label="Washington St., Haverhill" />
             </div>
           </div>
         </div>
