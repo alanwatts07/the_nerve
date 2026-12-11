@@ -4,7 +4,7 @@ import { venue } from "@/lib/schedule";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative border-t border-white/5 bg-[color:var(--color-ink)]">
+    <footer className="relative border-t border-white/5 bg-[color:var(--color-ink)] pb-20 md:pb-0">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14 grid md:grid-cols-3 gap-10">
         <div>
           <Image

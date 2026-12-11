@@ -1,10 +1,10 @@
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
-import { ThisWeek } from "./components/ThisWeek";
 import { About } from "./components/About";
 import { OnStage } from "./components/OnStage";
 import { TheRoom } from "./components/TheRoom";
-import { Upcoming } from "./components/Upcoming";
+import { Schedule } from "./components/Schedule";
+import { StickyActions } from "./components/StickyActions";
 import { Visit } from "./components/Visit";
 import { Performers } from "./components/Performers";
 import { Footer } from "./components/Footer";
@@ -43,15 +43,15 @@ export default function Page() {
       <Nav />
       <main>
         <Hero />
-        <ThisWeek />
         <OnStage />
+        <Schedule />
         <About />
         <TheRoom />
-        <Upcoming />
         <Performers />
         <Visit />
       </main>
       <Footer />
+      <StickyActions />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(venueJsonLd) }}

@@ -3,7 +3,7 @@ import { pastActs } from "@/lib/schedule";
 // Live music, in motion: a silent loop of The Hard Passes on The Nerve's stage, and who's played here.
 export function OnStage() {
   return (
-    <section id="live" className="relative py-24 sm:py-32 bg-[color:var(--color-ink)] overflow-hidden">
+    <section id="live" className="relative py-16 sm:py-24 bg-[color:var(--color-ink)] overflow-hidden">
       <div className="absolute inset-x-0 top-0 divider-glow" />
       <div className="absolute -left-40 top-1/3 w-[36rem] h-[36rem] rounded-full bg-[color:var(--color-nerve)]/10 blur-[140px] pointer-events-none" />
       <div className="relative max-w-6xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 gap-12 md:gap-16 items-center">
@@ -42,7 +42,7 @@ export function OnStage() {
             We&apos;re booking local and touring bands now, Thursday through
             Saturday.
           </p>
-          <div className="mb-8">
+          <div className="mb-6">
             <p className="text-xs uppercase tracking-[0.3em] text-[color:var(--color-ash)] mb-3">
               Who&apos;s played here
             </p>
@@ -57,23 +57,9 @@ export function OnStage() {
               </li>
             </ul>
           </div>
-          <p className="text-[color:var(--color-ash)] mb-10">
+          <p className="text-[color:var(--color-ash)]">
             In a band? Send us your music and the dates you want.
           </p>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="#play"
-              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[color:var(--color-nerve)] text-[color:var(--color-ink)] font-semibold uppercase tracking-widest text-sm hover:bg-[color:var(--color-nerve-hot)] transition-colors"
-            >
-              Book a night <span aria-hidden>→</span>
-            </a>
-            <a
-              href="#calendar"
-              className="inline-flex items-center gap-2 px-6 py-3.5 border border-white/20 hover:border-[color:var(--color-nerve)] uppercase tracking-widest text-sm transition-colors"
-            >
-              Calendar
-            </a>
-          </div>
         </div>
       </div>
     </section>

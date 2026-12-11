@@ -64,7 +64,7 @@ export function Hero() {
 
         <div className="flex flex-wrap gap-4 justify-center md:justify-start">
           <a
-            href="#this-week"
+            href="#calendar"
             className="inline-flex items-center gap-2 px-7 py-4 bg-[color:var(--color-nerve)] text-[color:var(--color-ink)] font-semibold uppercase tracking-widest text-sm hover:bg-[color:var(--color-nerve-hot)] transition-colors shadow-[0_0_40px_rgba(255,31,61,0.45)]"
           >
             See This Week&apos;s Lineup

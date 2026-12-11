@@ -1,0 +1,178 @@
+import Image from "next/image";
+import { getUpcomingShows, thisWeek, venue } from "@/lib/schedule";
+
+const typeStyles: Record<string, string> = {
+  "Live Band": "text-[color:var(--color-nerve)] border-[color:var(--color-nerve)]/50",
+  Karaoke: "text-violet-300 border-violet-300/40",
+  Special: "text-emerald-300 border-emerald-300/40",
+};
+
+/** How many upcoming events the calendar shows. */
+const SHOW_COUNT = 6;
+
+// Weekly nights on one side, the next few dated events on the other: one compact section.
+export function Schedule() {
+  const upcomingShows = getUpcomingShows();
+  const nextShows = upcomingShows.slice(0, SHOW_COUNT);
+
+  const eventsJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": upcomingShows.map((show) => ({
+      "@type": "Event",
+      name: show.act,
+      startDate: show.date,
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      location: {
+        "@type": "MusicVenue",
+        name: venue.name,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "103 Washington Street",
+          addressLocality: "Haverhill",
+          addressRegion: "MA",
+          postalCode: "01832",
+          addressCountry: "US",
+        },
+      },
+      offers: {
+        "@type": "Offer",
+        price: show.cover.includes("No cover") ? "0" : "10",
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+      },
+      performer: { "@type": "PerformingGroup", name: show.act },
+      ...(show.website ? { url: show.website } : {}),
+    })),
+  };
+
+  return (
+    <section id="calendar" className="relative py-20 sm:py-28">
+      <span id="this-week" className="absolute -top-20" aria-hidden />
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-5 gap-12 lg:gap-14">
+        <div className="lg:col-span-2">
+          <p className="uppercase tracking-[0.3em] text-xs text-[color:var(--color-nerve)] mb-3">
+            Every week
+          </p>
+          <h2 className="font-display text-5xl sm:text-6xl leading-none mb-8">
+            Three Nights.
+            <br />
+            <span className="neon-text">One Stage.</span>
+          </h2>
+          <ul className="space-y-3">
+            {thisWeek.map((night) => (
+              <li
+                key={night.day}
+                className="bg-[color:var(--color-charcoal)] border border-white/5 px-5 py-4"
+              >
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="font-display text-3xl">{night.day}</span>
+                  <span className={`text-[10px] uppercase tracking-widest ${night.booking ? "text-[color:var(--color-nerve-hot)]" : "text-violet-300"}`}>
+                    {night.feature}
+                  </span>
+                </div>
+                <div className="font-semibold">{night.title}</div>
+                <p className="text-sm text-[color:var(--color-bone)]/65 leading-relaxed mt-1">{night.blurb}</p>
+                <p className="text-xs font-mono text-[color:var(--color-ash)] mt-2">{night.time}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-3">
+          <p className="uppercase tracking-[0.3em] text-xs text-[color:var(--color-nerve)] mb-3">
+            Upcoming
+          </p>
+          <h2 className="font-display text-5xl sm:text-6xl leading-none mb-8">
+            What&apos;s <span className="neon-text">Next.</span>
+          </h2>
+          <ol className="divide-y divide-white/5 border-y border-white/5">
+            {nextShows.map((show) => {
+              const websiteLabel = show.type === "Special" ? "Tickets" : "Website";
+              return (
+                <li
+                  key={show.date + show.act}
+                  className="grid grid-cols-[auto_1fr] sm:grid-cols-[auto_1fr_auto] gap-x-4 gap-y-2 items-center py-4 hover:bg-white/[0.02] transition-colors px-1 sm:px-3"
+                >
+                  <time
+                    dateTime={show.date}
+                    className="font-mono text-xs sm:text-sm text-[color:var(--color-ash)] w-20 sm:w-24"
+                  >
+                    {show.dateLabel}
+                  </time>
+                  <div className="min-w-0 flex items-center gap-4">
+                    {show.logo && (
+                      <Image
+                        src={show.logo}
+                        alt=""
+                        width={40}
+                        height={40}
+                        className="shrink-0 h-10 w-10 rounded-md object-cover bg-black ring-1 ring-white/10"
+                      />
+                    )}
+                    <div className="min-w-0">
+                      <div className="text-base sm:text-lg font-semibold truncate">
+                        {show.act}
+                      </div>
+                      <div className="flex gap-3 items-center mt-1 flex-wrap">
+                        <span
+                          className={`inline-block text-[10px] uppercase tracking-widest px-2 py-0.5 border ${typeStyles[show.type]}`}
+                        >
+                          {show.type}
+                        </span>
+                        <span className="text-xs text-[color:var(--color-ash)]">
+                          {show.cover}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  {(show.website || show.instagram) && (
+                    <div className="col-span-2 sm:col-span-1 flex gap-2 flex-wrap">
+                      {show.website && (
+                        <a
+                          href={show.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest px-3 py-1.5 border border-[color:var(--color-nerve)]/60 text-[color:var(--color-bone)] hover:bg-[color:var(--color-nerve)] hover:text-[color:var(--color-ink)] transition-colors"
+                        >
+                          {websiteLabel} <span aria-hidden>↗</span>
+                        </a>
+                      )}
+                      {show.instagram && (
+                        <a
+                          href={show.instagram}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest px-3 py-1.5 border border-white/15 text-[color:var(--color-bone)] hover:border-[color:var(--color-bone)] transition-colors"
+                        >
+                          Instagram <span aria-hidden>↗</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+          <p className="mt-6 text-sm text-[color:var(--color-ash)]">
+            Lineup updates weekly. Follow{" "}
+            <a
+              href={venue.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[color:var(--color-bone)] underline underline-offset-4 decoration-[color:var(--color-nerve)]"
+            >
+              @thenervebar
+            </a>{" "}
+            for last-minute adds.
+          </p>
+        </div>
+      </div>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventsJsonLd) }}
+      />
+    </section>
+  );
+}
