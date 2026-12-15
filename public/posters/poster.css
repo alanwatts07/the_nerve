@@ -82,3 +82,14 @@ h1 .neon {
 .split .photo { margin-top: 0; height: 2.75in; }
 .split .points { margin-top: 0; gap: 0.16in; }
 .split .points li { font-size: 14pt; }
+
+/* Tabloid / ledger (11x17): the letter layout scaled up 17/13.14 so the width fills 11in, and the extra
+   height goes to the photos. Used by *-tabloid.html. */
+
+
+html.tabloid, html.tabloid body { width: 11in; height: 17in; overflow: hidden; }
+html.tabloid .page { zoom: 1.2941; height: 13.1in; }
+html.tabloid .photo { height: 3.55in; }
+html.tabloid .split { grid-template-columns: 4.1in 1fr; }
+html.tabloid .split .points li { font-size: 15pt; }
+html.tabloid .split .photo { height: 4.1in; }
