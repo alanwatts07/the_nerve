@@ -7,6 +7,7 @@ import { Schedule } from "./components/Schedule";
 import { StickyActions } from "./components/StickyActions";
 import { Visit } from "./components/Visit";
 import { Performers } from "./components/Performers";
+import { PrivateEvents } from "./components/PrivateEvents";
 import { Footer } from "./components/Footer";
 import { venue } from "@/lib/schedule";
 
@@ -50,6 +51,7 @@ export default function Page() {
         <Schedule />
         <About />
         <TheRoom />
+        <PrivateEvents />
         <Performers />
         <Visit />
       </main>

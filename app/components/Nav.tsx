@@ -8,6 +8,7 @@ const links = [
   { href: "#live", label: "Live" },
   { href: "#calendar", label: "This Week" },
   { href: "#about", label: "About" },
+  { href: "#private", label: "Private Events" },
   { href: "#play", label: "Play Here" },
   { href: "#visit", label: "Visit" },
 ];

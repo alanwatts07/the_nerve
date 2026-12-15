@@ -22,15 +22,17 @@ export function About() {
               the sound.
             </p>
             <p>
-              Saturday is the big night: usually the loudest karaoke in the
-              Merrimack Valley, and a band when the right act comes through.
-              Thursdays and Fridays are for live music, and we&apos;re booking
-              local and touring acts now. Whether you&apos;re stepping on stage
-              for the first time or the hundredth, there&apos;s a spot for you.
+              We&apos;re open six nights a week, every day but Monday. Saturday
+              is the big night: usually the loudest karaoke in the Merrimack
+              Valley, and a band when the right act comes through. Live music
+              fills the rest of the week as we book it, and the quieter nights
+              are made for hanging out or booking the whole bar for your own
+              party. Whether you&apos;re stepping on stage for the first time or
+              the hundredth, there&apos;s a spot for you.
             </p>
             <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/5">
               <Stat n="6" label="Days a week" />
-              <Stat n="Sat" label="The big night" />
+              <Stat n="Any" label="Night for private events" />
               <Stat n="103" label="Washington St., Haverhill" />
             </div>
           </div>

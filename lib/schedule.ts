@@ -1,5 +1,5 @@
 export type WeeklyNight = {
-  day: "Thursday" | "Friday" | "Saturday";
+  day: string;
   title: string;
   blurb: string;
   time: string;
@@ -34,6 +34,14 @@ export const venue = {
 export const pastActs = ["Prospect Hill", "Slip Biscuit", "The Hard Passes", "Hell on Heels", "Rotten Apple"];
 
 export const thisWeek: WeeklyNight[] = [
+  {
+    day: "Sun · Tue · Wed",
+    title: "The Bar's Open",
+    blurb:
+      "Laid-back nights: cold drinks, good music on the system and room to hang out. The easiest nights to book the whole place for your party.",
+    time: "4 PM – 12 AM",
+    feature: "Open 4 PM",
+  },
   {
     day: "Thursday",
     title: "Your Night Here",

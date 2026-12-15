@@ -58,8 +58,8 @@ export function Hero() {
           Downtown Haverhill&apos;s <span className="neon-text">Stage.</span>
         </p>
         <p className="max-w-xl mx-auto md:mx-0 text-[color:var(--color-bone)]/85 mb-10 drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
-          Open every day but Monday. Live bands, karaoke nights and
-          whatever&apos;s on the calendar this week, and we&apos;re booking bands now.
+          Open six nights a week, every day but Monday. Live bands, karaoke,
+          cold drinks, and the whole bar available for your private event.
         </p>
 
         <div className="flex flex-wrap gap-4 justify-center md:justify-start">
@@ -71,28 +71,29 @@ export function Hero() {
             <span aria-hidden>→</span>
           </a>
           <a
-            href="#visit"
+            href="#private"
             className="inline-flex items-center gap-2 px-7 py-4 border border-white/25 bg-black/30 backdrop-blur-sm hover:border-[color:var(--color-nerve)] text-[color:var(--color-bone)] uppercase tracking-widest text-sm transition-colors"
           >
-            Find Us
+            Book a Private Event
           </a>
         </div>
 
         <div className="mt-14 grid grid-cols-3 gap-4 max-w-sm mx-auto md:mx-0">
           {[
-            { label: "Thu", sub: "Booking now" },
-            { label: "Fri", sub: "Live music" },
-            { label: "Sat", sub: "The big night" },
+            { label: "6 Days", sub: "Closed Mondays", href: "#visit" },
+            { label: "Live", sub: "Bands & karaoke", href: "#calendar" },
+            { label: "Parties", sub: "Book the bar", href: "#private" },
           ].map((n) => (
-            <div
+            <a
               key={n.label}
-              className="border-t border-[color:var(--color-nerve)]/50 pt-3"
+              href={n.href}
+              className="border-t border-[color:var(--color-nerve)]/50 pt-3 hover:border-[color:var(--color-nerve)] transition-colors"
             >
               <div className="font-display text-3xl">{n.label}</div>
               <div className="text-xs uppercase tracking-widest text-[color:var(--color-bone)]/65">
                 {n.sub}
               </div>
-            </div>
+            </a>
           ))}
         </div>
         </div>

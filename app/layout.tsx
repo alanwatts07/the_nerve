@@ -18,7 +18,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "The Nerve — Downtown Haverhill's Stage",
   description:
-    "Live music, karaoke and big Saturday nights on Washington Street in downtown Haverhill. Open every day but Monday. Bands: book a night.",
+    "Live music, karaoke and big Saturday nights on Washington Street in downtown Haverhill. Open every day but Monday. Book the bar for your private event, or book your band.",
   keywords: [
     "The Nerve",
     "Haverhill live music",

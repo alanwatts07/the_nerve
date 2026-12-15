@@ -56,7 +56,7 @@ export async function Schedule() {
             Every week
           </p>
           <h2 className="font-display text-5xl sm:text-6xl leading-none mb-8">
-            Three Big Nights.
+            Six Nights.
             <br />
             <span className="neon-text">One Stage.</span>
           </h2>
@@ -80,6 +80,16 @@ export async function Schedule() {
               </li>
             ))}
           </ul>
+          <a
+            href="#private"
+            className="mt-4 flex items-center justify-between gap-3 border border-[color:var(--color-nerve)]/50 bg-[color:var(--color-nerve)]/10 px-5 py-4 hover:bg-[color:var(--color-nerve)]/20 transition-colors"
+          >
+            <span>
+              <span className="block font-semibold">Throwing a party?</span>
+              <span className="text-sm text-[color:var(--color-bone)]/70">Book the bar for a private event, any night we&apos;re open.</span>
+            </span>
+            <span aria-hidden className="text-[color:var(--color-nerve)] text-xl">→</span>
+          </a>
         </div>
 
         <div className="lg:col-span-3">

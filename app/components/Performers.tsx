@@ -5,7 +5,7 @@ import { pastActs } from "@/lib/schedule";
 
 type FormState = "idle" | "sending" | "sent" | "error";
 
-// Band and performer sign-up: the main way Thursdays and Fridays get filled.
+// Band and performer sign-up: how the week's live nights get filled.
 export function Performers() {
   const [state, setState] = useState<FormState>("idle");
 
@@ -49,15 +49,15 @@ export function Performers() {
           </h2>
           <div className="space-y-5 text-[color:var(--color-bone)]/80 leading-relaxed">
             <p>
-              We&apos;re booking now: Thursdays and Fridays, and Saturdays too
-              (we can move karaoke for the right show). Bands, duos, solo
+              We&apos;re booking now, any night we&apos;re open, Saturdays
+              included (we can move karaoke for the right show). Bands, duos, solo
               acoustic, tribute acts, comedy: if you&apos;ve got a tight live
               set, send it over. We listen to everything.
             </p>
             <ul className="space-y-3 pt-2">
               {[
                 ["Stage, lights and sound", "A real stage with a PA, monitors and stage lighting."],
-                ["Thursday to Saturday", "Thursdays 6 PM to midnight. Fridays and Saturdays, music 9 PM to 1 AM."],
+                ["Six nights a week", "Open every day but Monday. Weekends are the busiest; weeknights are great for acoustic sets and first gigs."],
                 ["Bring your people", "Tell us roughly how many come out to see you."],
               ].map(([t, d]) => (
                 <li key={t} className="flex gap-3">
@@ -98,7 +98,7 @@ export function Performers() {
           <fieldset>
             <legend className="block text-xs uppercase tracking-widest text-[color:var(--color-ash)] mb-2">Which nights work</legend>
             <div className="flex flex-wrap gap-2">
-              {["Thursday", "Friday", "Saturday", "Any"].map((n) => (
+              {["Sunday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Any"].map((n) => (
                 <label key={n} className="cursor-pointer">
                   <input type="checkbox" name="nights" value={n} className="peer sr-only" />
                   <span className="inline-block border border-white/15 px-4 py-2 text-sm peer-checked:border-[color:var(--color-nerve)] peer-checked:bg-[color:var(--color-nerve)]/15 peer-checked:text-[color:var(--color-bone)] peer-focus-visible:ring-2 peer-focus-visible:ring-[color:var(--color-nerve)] transition-colors">
@@ -144,7 +144,7 @@ function Label({ text, required }: { text: string; required?: boolean }) {
   );
 }
 
-function Field({
+export function Field({
   label,
   name,
   type = "text",
@@ -169,7 +169,7 @@ function Field({
   );
 }
 
-function Select({ label, name, options }: { label: string; name: string; options: string[] }) {
+export function Select({ label, name, options }: { label: string; name: string; options: string[] }) {
   return (
     <label className="block">
       <Label text={label} />

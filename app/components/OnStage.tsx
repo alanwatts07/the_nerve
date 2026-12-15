@@ -39,8 +39,8 @@ export function OnStage() {
           </h2>
           <p className="text-lg leading-relaxed text-[color:var(--color-bone)]/80 mb-6">
             A real stage with real lights, sound and a floor that fills up.
-            We&apos;re booking local and touring bands now, Thursday through
-            Saturday.
+            We&apos;re booking local and touring bands now, any night
+            we&apos;re open.
           </p>
           <div className="mb-6">
             <p className="text-xs uppercase tracking-[0.3em] text-[color:var(--color-ash)] mb-3">
