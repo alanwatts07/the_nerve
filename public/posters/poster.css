@@ -76,3 +76,9 @@ h1 .neon {
 .cta .url { margin-top: 0.08in; font-size: 12pt; color: #8a8a90; letter-spacing: 0.02em; }
 .foot { margin-top: 0.16in; display: flex; justify-content: space-between; font-size: 11pt; letter-spacing: 0.2em; text-transform: uppercase; color: #8a8a90; }
 .foot b { color: #ededed; font-weight: 600; }
+
+/* Photo beside the points (the band poster's photo is portrait, so it can't be a thin strip). */
+.split { display: grid; grid-template-columns: 2.75in 1fr; gap: 0.32in; align-items: center; margin-top: 0.22in; }
+.split .photo { margin-top: 0; height: 2.75in; }
+.split .points { margin-top: 0; gap: 0.16in; }
+.split .points li { font-size: 14pt; }
