@@ -8,3 +8,6 @@ out
 *.tsbuildinfo
 .vercel
 .env*
+
+*:Zone.Identifier
+/rotten.jpg
