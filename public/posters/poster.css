@@ -1,0 +1,78 @@
+/* Shared print styles for The Nerve's wall posters. Letter portrait, full bleed. */
+@page { size: 8.5in 11in; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 8.5in; height: 11in; }
+body {
+  background: #050505;
+  color: #ededed;
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  position: relative;
+  /* keep everything on one sheet */
+  width: 8.5in;
+  height: 11in;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0.4in 0.6in 0.4in;
+  background:
+    radial-gradient(120% 55% at 0% 0%, rgba(255, 31, 61, 0.22), transparent 60%),
+    radial-gradient(90% 50% at 100% 100%, rgba(255, 31, 61, 0.16), transparent 60%),
+    #050505;
+}
+.top { display: flex; align-items: center; justify-content: space-between; }
+.top img { width: 0.95in; height: 0.95in; filter: drop-shadow(0 0 18px rgba(255, 31, 61, 0.6)); }
+.top .addr { text-align: right; font-size: 12pt; letter-spacing: 0.22em; text-transform: uppercase; color: #8a8a90; line-height: 1.6; }
+.eyebrow { margin-top: 0.2in; font-size: 14pt; letter-spacing: 0.35em; text-transform: uppercase; color: #ff1f3d; font-weight: 600; }
+h1 {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-weight: 400;
+  font-size: 94pt;
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  margin-top: 0.08in;
+}
+h1 .neon {
+  color: #ff1f3d;
+  text-shadow: 0 0 6px rgba(255, 31, 61, 0.55), 0 0 22px rgba(255, 31, 61, 0.55), 0 0 48px rgba(255, 31, 61, 0.35);
+}
+.lede { margin-top: 0.18in; font-size: 16.5pt; line-height: 1.35; color: rgba(237, 237, 237, 0.9); max-width: 6.8in; }
+.lede b { color: #fff; }
+.photo {
+  margin-top: 0.22in;
+  height: 1.45in;
+  flex: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 45%, rgba(5, 5, 5, 0.7)); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.08in; margin-top: 0.16in; }
+.chips span { border: 1.5px solid rgba(255, 31, 61, 0.6); padding: 0.04in 0.13in; font-family: "Bebas Neue", Impact, sans-serif; font-size: 16pt; letter-spacing: 0.04em; }
+.points { list-style: none; margin-top: 0.2in; display: grid; gap: 0.09in; }
+.points li { display: flex; gap: 0.14in; font-size: 13pt; line-height: 1.35; color: rgba(237, 237, 237, 0.8); }
+.points li::before { content: ""; flex: none; width: 0.09in; height: 0.09in; border-radius: 50%; background: #ff1f3d; margin-top: 0.08in; box-shadow: 0 0 10px rgba(255, 31, 61, 0.8); }
+.points b { color: #fff; }
+.spacer { flex: 1; }
+.cta {
+  display: flex;
+  align-items: center;
+  gap: 0.35in;
+  padding: 0.2in 0.28in;
+  border: 2px solid #ff1f3d;
+  flex: none;
+  margin-top: 0.18in;
+  background: rgba(255, 31, 61, 0.1);
+  box-shadow: 0 0 40px rgba(255, 31, 61, 0.3);
+}
+.cta img { width: 1.75in; height: 1.75in; background: #fff; padding: 0.06in; flex: none; }
+.cta .big { font-family: "Bebas Neue", Impact, sans-serif; font-size: 40pt; line-height: 0.92; }
+.cta .big .neon { color: #ff1f3d; }
+.cta .small { margin-top: 0.1in; font-size: 13.5pt; color: rgba(237, 237, 237, 0.8); line-height: 1.4; }
+.cta .url { margin-top: 0.08in; font-size: 12pt; color: #8a8a90; letter-spacing: 0.02em; }
+.foot { margin-top: 0.16in; display: flex; justify-content: space-between; font-size: 11pt; letter-spacing: 0.2em; text-transform: uppercase; color: #8a8a90; }
+.foot b { color: #ededed; font-weight: 600; }
