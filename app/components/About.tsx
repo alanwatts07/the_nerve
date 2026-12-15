@@ -22,14 +22,15 @@ export function About() {
               the sound.
             </p>
             <p>
-              Saturdays belong to the loudest karaoke in the Merrimack Valley.
+              Saturday is the big night: usually the loudest karaoke in the
+              Merrimack Valley, and a band when the right act comes through.
               Thursdays and Fridays are for live music, and we&apos;re booking
               local and touring acts now. Whether you&apos;re stepping on stage
               for the first time or the hundredth, there&apos;s a spot for you.
             </p>
             <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/5">
               <Stat n="3" label="Nights a week" />
-              <Stat n="Sat" label="Karaoke, every week" />
+              <Stat n="Sat" label="The big night" />
               <Stat n="103" label="Washington St., Haverhill" />
             </div>
           </div>

@@ -23,7 +23,7 @@ export const venue = {
     { day: "Sun – Wed", time: "Closed" },
     { day: "Thursday", time: "6 PM – 12 AM", note: "Booking acts" },
     { day: "Friday", time: "6 PM – 2 AM", note: "Live music" },
-    { day: "Saturday", time: "6 PM – 1 AM", note: "Karaoke" },
+    { day: "Saturday", time: "6 PM – 1 AM", note: "Karaoke or a band" },
   ] as Array<{ day: string; time: string; note?: string }>,
 };
 
@@ -51,11 +51,11 @@ export const thisWeek: WeeklyNight[] = [
   },
   {
     day: "Saturday",
-    title: "Karaoke",
+    title: "Saturday Night",
     blurb:
-      "No shame, no judgment. Thousands of songs, cold drinks, full room. Hosted by DJMC.",
+      "There's always something on Saturday. Usually it's karaoke: thousands of songs, cold drinks, full room. When a band is booked, they get the stage. Check the calendar for this week.",
     time: "9 PM – 12 AM",
-    feature: "Hosted by DJMC",
+    feature: "Karaoke most weeks",
   },
 ];
 
@@ -91,13 +91,14 @@ const recurringNights: RecurringNight[] = [];
  * cancelled, moved or extra night shows up here without editing this site. If the feed can't be reached, the
  * calendar falls back to this weekly Saturday night.
  */
+/** How many upcoming karaoke Saturdays the "What's next" list shows. */
+const KARAOKE_LISTED = 3;
 const KARAOKE_FEED = "https://kara.mattcorwin.dev/api/schedule?venue=nerve&count=12";
 const karaokeFallback: RecurringNight = {
   weekday: 6, // Saturday
   act: "Karaoke w/ DJMC",
   type: "Karaoke",
   cover: "No cover · 9 PM – 12 AM",
-  website: "https://kara.mattcorwin.dev",
   logo: "/djmc-logo.png",
 };
 
@@ -126,7 +127,6 @@ async function karaokeFromFeed(): Promise<Array<Omit<Show, "dateLabel">> | null>
         act: e.title ?? `${e.kindLabel} w/ DJMC`,
         type: "Karaoke" as const,
         cover: `No cover · ${e.startLabel} – ${e.endLabel}`,
-        website: "https://kara.mattcorwin.dev",
         logo: "/djmc-logo.png",
       }));
   } catch {
@@ -226,5 +226,10 @@ export async function getUpcomingShows(): Promise<Show[]> {
     cursor.setUTCDate(cursor.getUTCDate() + 1);
   }
 
-  return shows.sort((a, b) => a.date.localeCompare(b.date));
+  // Keep the lineup from reading like a karaoke ad: only the next few karaoke Saturdays are listed. Bands and
+  // specials always show (and a booked band already replaces karaoke on its Saturday above).
+  let karaokeShown = 0;
+  return shows
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .filter((s) => s.type !== "Karaoke" || ++karaokeShown <= KARAOKE_LISTED);
 }

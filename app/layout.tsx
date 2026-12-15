@@ -18,7 +18,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "The Nerve — Downtown Haverhill's Stage",
   description:
-    "Live music and karaoke on Washington Street in downtown Haverhill. Karaoke every Saturday; live music Thursdays and Fridays. Bands: book a night.",
+    "Live music, karaoke and big Saturday nights on Washington Street in downtown Haverhill. Open Thursday through Saturday. Bands: book a night.",
   keywords: [
     "The Nerve",
     "Haverhill live music",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Nerve — Downtown Haverhill's Stage",
     description:
-      "Live music and karaoke on Washington Street in Haverhill, MA.",
+      "Live music and nights out on Washington Street in Haverhill, MA.",
     type: "website",
     locale: "en_US",
   },
