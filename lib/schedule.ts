@@ -99,6 +99,7 @@ const karaokeFallback: RecurringNight = {
   act: "Karaoke w/ DJMC",
   type: "Karaoke",
   cover: "No cover · 9 PM – 12 AM",
+  website: "https://kara.mattcorwin.dev",
   logo: "/djmc-logo.png",
 };
 
@@ -127,6 +128,7 @@ async function karaokeFromFeed(): Promise<Array<Omit<Show, "dateLabel">> | null>
         act: e.title ?? `${e.kindLabel} w/ DJMC`,
         type: "Karaoke" as const,
         cover: `No cover · ${e.startLabel} – ${e.endLabel}`,
+        website: "https://kara.mattcorwin.dev",
         logo: "/djmc-logo.png",
       }));
   } catch {
