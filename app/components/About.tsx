@@ -29,7 +29,7 @@ export function About() {
               for the first time or the hundredth, there&apos;s a spot for you.
             </p>
             <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/5">
-              <Stat n="3" label="Nights a week" />
+              <Stat n="6" label="Days a week" />
               <Stat n="Sat" label="The big night" />
               <Stat n="103" label="Washington St., Haverhill" />
             </div>

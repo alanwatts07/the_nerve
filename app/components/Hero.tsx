@@ -58,7 +58,7 @@ export function Hero() {
           Downtown Haverhill&apos;s <span className="neon-text">Stage.</span>
         </p>
         <p className="max-w-xl mx-auto md:mx-0 text-[color:var(--color-bone)]/85 mb-10 drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
-          Open Thursday through Saturday. Live bands, karaoke nights and
+          Open every day but Monday. Live bands, karaoke nights and
           whatever&apos;s on the calendar this week, and we&apos;re booking bands now.
         </p>
 

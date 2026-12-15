@@ -20,7 +20,10 @@ export const venue = {
     "https://www.google.com/maps/search/?api=1&query=103+Washington+Street+Haverhill+MA",
   instagram: "https://instagram.com/thenervebar",
   hours: [
-    { day: "Sun – Wed", time: "Closed" },
+    { day: "Sunday", time: "4 PM – 12 AM" },
+    { day: "Monday", time: "Closed" },
+    { day: "Tuesday", time: "4 PM – 12 AM" },
+    { day: "Wednesday", time: "4 PM – 12 AM" },
     { day: "Thursday", time: "6 PM – 12 AM", note: "Booking acts" },
     { day: "Friday", time: "6 PM – 2 AM", note: "Live music" },
     { day: "Saturday", time: "6 PM – 1 AM", note: "Karaoke or a band" },

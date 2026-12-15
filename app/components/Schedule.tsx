@@ -56,7 +56,7 @@ export async function Schedule() {
             Every week
           </p>
           <h2 className="font-display text-5xl sm:text-6xl leading-none mb-8">
-            Three Nights.
+            Three Big Nights.
             <br />
             <span className="neon-text">One Stage.</span>
           </h2>
