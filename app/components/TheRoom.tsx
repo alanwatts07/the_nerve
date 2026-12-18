@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 const PHOTOS: { src: string; alt: string; caption: string }[] = [
-  { src: "/photos/bar.webp", alt: "The bar at The Nerve, stools lined up toward the lit stage", caption: "The bar" },
+  { src: "/photos/bar-stage.webp", alt: "The bar at The Nerve, stools lined up toward the stage glowing pink at the back", caption: "The bar" },
   { src: "/photos/stage.webp", alt: "The Nerve's stage with stage lights and a lit-up DJ booth", caption: "The stage" },
   { src: "/photos/duck-photobooth.webp", alt: "A Lucky Duck claw machine next to the photo booth", caption: "Lucky Duck + photo booth" },
   { src: "/photos/room.webp", alt: "The full room at The Nerve, from the front door to the stage", caption: "The room" },

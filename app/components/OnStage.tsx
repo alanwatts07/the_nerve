@@ -1,32 +1,14 @@
 import { pastActs } from "@/lib/schedule";
+import { StageReel } from "./StageReel";
 
-// Live music, in motion: a silent loop of The Hard Passes on The Nerve's stage, and who's played here.
+// Live music, in motion: silent clips of bands on The Nerve's stage (Rotten Apple, The Hard Passes), and who's played here.
 export function OnStage() {
   return (
     <section id="live" className="relative py-16 sm:py-24 bg-[color:var(--color-ink)] overflow-hidden">
       <div className="absolute inset-x-0 top-0 divider-glow" />
       <div className="absolute -left-40 top-1/3 w-[36rem] h-[36rem] rounded-full bg-[color:var(--color-nerve)]/10 blur-[140px] pointer-events-none" />
       <div className="relative max-w-6xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-        <div className="relative mx-auto w-full max-w-[380px] neon-outline">
-          <video
-            src="/video/band.mp4"
-            poster="/video/band-poster.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label="The Hard Passes playing on The Nerve's stage"
-            className="block w-full aspect-[9/16] object-cover"
-          />
-          <span className="absolute top-3 left-3 inline-flex items-center gap-2 bg-black/60 px-2.5 py-1 text-[10px] uppercase tracking-[0.25em]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[color:var(--color-nerve)] animate-pulse-slow" />
-            Live at The Nerve
-          </span>
-          <span className="absolute bottom-3 left-3 bg-black/60 px-2.5 py-1 text-[11px] uppercase tracking-[0.2em]">
-            The Hard Passes
-          </span>
-        </div>
+        <StageReel />
 
         <div>
           <p className="uppercase tracking-[0.3em] text-xs text-[color:var(--color-nerve)] mb-3">

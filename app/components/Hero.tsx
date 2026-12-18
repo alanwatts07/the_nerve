@@ -1,36 +1,38 @@
 import Image from "next/image";
 
-// The storefront at night, with the copy and logo on the left so the venue shows on the right.
+// The bar lit up inside, with the copy and logo on the left so the bar shows on the right.
 export function Hero() {
   return (
     <section
       id="top"
       className="relative md:min-h-[100svh] flex flex-col md:flex-row md:items-center overflow-hidden bg-black"
     >
-      {/* Phones: the whole storefront as a banner strip across the top, the logo just under it. */}
+      {/* Phones: the bar as a banner strip across the top, the logo just under it. */}
       <div className="md:hidden relative w-full aspect-[4/3] mt-14">
         <Image
-          src="/photos/storefront-wide.webp"
-          alt="The Nerve's storefront on Washington Street at night"
+          src="/photos/bar-hero.webp"
+          alt="The bar at The Nerve, lit up with green stools down the length of it"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[60%_50%]"
+          className="object-cover object-[50%_62%]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black" />
       </div>
 
-      {/* Larger screens: the storefront fills the background. */}
-      <Image
-        src="/photos/storefront-wide.webp"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="hidden md:block object-cover object-[70%_45%] opacity-75"
-      />
-      {/* Dark on the left behind the words, clearing to the right so the storefront shows. */}
-      <div className="hidden md:block absolute inset-0 pointer-events-none bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
+      {/* Larger screens: the bar fills the background. */}
+      <div className="hidden md:block absolute inset-y-0 right-0 w-[58%]">
+        <Image
+          src="/photos/bar-hero.webp"
+          alt=""
+          fill
+          priority
+          sizes="58vw"
+          className="object-cover object-[50%_55%] opacity-85"
+        />
+        {/* The photo fades into the black on the left, behind the words. */}
+        <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-black via-black/30 to-transparent" />
+      </div>
       <div className="hidden md:block absolute inset-x-0 bottom-0 h-40 pointer-events-none bg-gradient-to-b from-transparent to-[color:var(--color-ink)]" />
       <div className="absolute -top-40 -left-40 w-[40rem] h-[40rem] rounded-full bg-[color:var(--color-nerve)]/10 blur-[160px] pointer-events-none animate-pulse-slow" />
 
