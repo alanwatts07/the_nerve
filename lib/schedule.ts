@@ -24,7 +24,7 @@ export const venue = {
     { day: "Monday", time: "Closed" },
     { day: "Tuesday", time: "4 PM – 12 AM" },
     { day: "Wednesday", time: "4 PM – 12 AM" },
-    { day: "Thursday", time: "6 PM – 12 AM", note: "Booking acts" },
+    { day: "Thursday", time: "6 PM – 12 AM", note: "DJ Double Vision 8–11 PM" },
     { day: "Friday", time: "6 PM – 2 AM", note: "Live music" },
     { day: "Saturday", time: "6 PM – 1 AM", note: "Karaoke or a band" },
   ] as Array<{ day: string; time: string; note?: string }>,
@@ -44,12 +44,11 @@ export const thisWeek: WeeklyNight[] = [
   },
   {
     day: "Thursday",
-    title: "Your Night Here",
+    title: "DJ Double Vision",
     blurb:
-      "Acoustic sets, songwriters, comedy, small bands. Thursdays are open for booking: pitch us a night.",
-    time: "Open 6 PM – 12 AM",
-    feature: "Booking now",
-    booking: true,
+      "DJ Double Vision on the decks every Thursday, 8 to 11. Start the weekend a night early.",
+    time: "Open 6 PM · DJ 8 – 11 PM",
+    feature: "Every Thursday",
   },
   {
     day: "Friday",
@@ -95,7 +94,14 @@ type RecurringNight = Omit<Show, "date" | "dateLabel"> & {
  * dated rows by hand. A {@link specialShows} entry on the same date overrides
  * the residency for that day (e.g. a touring band bumps DJMC's karaoke).
  */
-const recurringNights: RecurringNight[] = [];
+const recurringNights: RecurringNight[] = [
+  {
+    weekday: 4, // Thursday, every week from Dec 17, 2026
+    act: "DJ Double Vision",
+    type: "DJ Set",
+    cover: "No cover · 8 PM – 11 PM",
+  },
+];
 
 /**
  * DJMC's karaoke nights come live from the karaoke app's schedule (kara.mattcorwin.dev/api/schedule), so a
