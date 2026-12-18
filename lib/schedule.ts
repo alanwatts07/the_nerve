@@ -161,6 +161,12 @@ export async function nextKaraokeTime(): Promise<string | null> {
  */
 const specialShows: Array<Omit<Show, "dateLabel">> = [
   {
+    date: "2027-01-16",
+    act: "Hell on Heels",
+    type: "Live Band",
+    cover: "No cover · Back on The Nerve's stage",
+  },
+  {
     date: "2026-12-11",
     act: "DJ Danny Jones",
     type: "DJ Set",
