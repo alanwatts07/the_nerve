@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { getUpcomingShows, nextKaraokeTime, thisWeek, venue } from "@/lib/schedule";
+import { LiveRow } from "./LiveRow";
 
 const typeStyles: Record<string, string> = {
   "Live Band": "text-[color:var(--color-nerve)] border-[color:var(--color-nerve)]/50",
@@ -107,8 +108,10 @@ export async function Schedule() {
             {nextShows.map((show) => {
               const websiteLabel = show.type === "Special" ? "Tickets" : "Website";
               return (
-                <li
+                <LiveRow
                   key={show.date + show.act}
+                  date={show.date}
+                  cover={show.cover}
                   className="grid grid-cols-[auto_1fr] sm:grid-cols-[auto_1fr_auto] gap-x-4 gap-y-2 items-center py-4 hover:bg-white/[0.02] transition-colors px-1 sm:px-3"
                 >
                   <time
@@ -167,7 +170,7 @@ export async function Schedule() {
                       )}
                     </div>
                   )}
-                </li>
+                </LiveRow>
               );
             })}
           </ol>
