@@ -24,7 +24,7 @@ export const venue = {
     { day: "Monday", time: "Closed" },
     { day: "Tuesday", time: "4 PM – 12 AM" },
     { day: "Wednesday", time: "4 PM – 12 AM" },
-    { day: "Thursday", time: "6 PM – 12 AM", note: "DJ Double Vision 8–11 PM" },
+    { day: "Thursday", time: "6 PM – 12 AM", note: "DJ Double Vision 8 PM – late" },
     { day: "Friday", time: "6 PM – 2 AM", note: "Live music" },
     { day: "Saturday", time: "6 PM – 1 AM", note: "Karaoke or a band" },
   ] as Array<{ day: string; time: string; note?: string }>,
@@ -46,8 +46,8 @@ export const thisWeek: WeeklyNight[] = [
     day: "Thursday",
     title: "DJ Double Vision",
     blurb:
-      "DJ Double Vision on the decks every Thursday, 8 to 11. Start the weekend a night early.",
-    time: "Open 6 PM · DJ 8 – 11 PM",
+      "DJ Double Vision on the decks every Thursday from 8 till late. Start the weekend a night early.",
+    time: "Open 6 PM · DJ 8 PM – late",
     feature: "Every Thursday",
   },
   {
@@ -99,7 +99,7 @@ const recurringNights: RecurringNight[] = [
     weekday: 4, // Thursday, every week from Dec 17, 2026
     act: "DJ Double Vision",
     type: "DJ Set",
-    cover: "No cover · 8 PM – 11 PM",
+    cover: "No cover · 8 PM – late",
   },
 ];
 

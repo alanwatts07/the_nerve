@@ -24,7 +24,7 @@ function venueNow(now: Date): number {
 
 /**
  * True while the show is on: from its start time to its end time (past midnight counts, e.g. 9 PM – 1 AM).
- * No end time listed → assume three hours. No time at all → never "live" (we don't guess).
+ * "8 PM – late" → until midnight. No end time listed → assume three hours. No time at all → never "live" (we don't guess).
  */
 export function isLive(date: string, cover: string, now = new Date()): boolean {
   const t = times(cover);
@@ -32,7 +32,9 @@ export function isLive(date: string, cover: string, now = new Date()): boolean {
   const [y, m, d] = date.split("-").map(Number);
   const day = Date.UTC(y, m - 1, d);
   const start = day + t[0] * 60_000;
-  let end = t.length > 1 ? day + t[1] * 60_000 : start + 3 * 3_600_000;
+  // "8 PM – late" / "– close" → on until midnight (Thursday close). Otherwise no end listed → assume three hours.
+  const open = t.length === 1 && /late|close/i.test(cover);
+  let end = t.length > 1 ? day + t[1] * 60_000 : open ? day + 24 * 3_600_000 : start + 3 * 3_600_000;
   if (end <= start) end += 24 * 3_600_000; // ends after midnight
   const n = venueNow(now);
   return n >= start && n < end;
