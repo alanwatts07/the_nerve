@@ -170,7 +170,7 @@ const specialShows: Array<Omit<Show, "dateLabel">> = [
     date: "2027-01-16",
     act: "Hell on Heels",
     type: "Live Band",
-    cover: "No cover · Back on The Nerve's stage",
+    cover: "No cover · 8 PM – late",
   },
   {
     date: "2026-12-11",

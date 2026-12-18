@@ -11,6 +11,9 @@ function times(text: string): number[] {
   });
 }
 
+/** Hours past midnight the bar closes, by weekday (0 = Sunday): midnight most nights, 2 AM Friday, 1 AM Saturday. */
+const CLOSE_AFTER_MIDNIGHT = [0, 0, 0, 0, 0, 2, 1];
+
 /** Haverhill's current wall-clock time as a UTC-anchored timestamp (so it compares with show times built the same way). */
 function venueNow(now: Date): number {
   const p = Object.fromEntries(
@@ -24,7 +27,7 @@ function venueNow(now: Date): number {
 
 /**
  * True while the show is on: from its start time to its end time (past midnight counts, e.g. 9 PM – 1 AM).
- * "8 PM – late" → until midnight. No end time listed → assume three hours. No time at all → never "live" (we don't guess).
+ * "8 PM – late" → until closing (midnight; 2 AM Fri; 1 AM Sat). No end time listed → assume three hours. No time at all → never "live" (we don't guess).
  */
 export function isLive(date: string, cover: string, now = new Date()): boolean {
   const t = times(cover);
@@ -32,9 +35,10 @@ export function isLive(date: string, cover: string, now = new Date()): boolean {
   const [y, m, d] = date.split("-").map(Number);
   const day = Date.UTC(y, m - 1, d);
   const start = day + t[0] * 60_000;
-  // "8 PM – late" / "– close" → on until midnight (Thursday close). Otherwise no end listed → assume three hours.
+  // "8 PM – late" / "– close" → on until that night's closing time. Otherwise no end listed → assume three hours.
   const open = t.length === 1 && /late|close/i.test(cover);
-  let end = t.length > 1 ? day + t[1] * 60_000 : open ? day + 24 * 3_600_000 : start + 3 * 3_600_000;
+  const closeAt = day + (24 + CLOSE_AFTER_MIDNIGHT[new Date(day).getUTCDay()]) * 3_600_000;
+  let end = t.length > 1 ? day + t[1] * 60_000 : open ? closeAt : start + 3 * 3_600_000;
   if (end <= start) end += 24 * 3_600_000; // ends after midnight
   const n = venueNow(now);
   return n >= start && n < end;
