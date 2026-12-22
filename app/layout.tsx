@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   title: "The Nerve — Downtown Haverhill's Stage",
   description:
-    "Live music, karaoke and big Saturday nights on Washington Street in downtown Haverhill. Open every day but Monday. Book the bar for your private event, or book your band.",
+    "Live music, karaoke and big Saturday nights on Washington Street in downtown Haverhill. Open Tuesday to Sunday. Book the bar for your private event, or book your band.",
   keywords: [
     "The Nerve",
     "Haverhill live music",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Nerve — Downtown Haverhill's Stage",
     description:
-      "Live music, karaoke and comedy on Washington Street in Haverhill, MA. Open every day but Monday.",
+      "Live music, karaoke and comedy on Washington Street in Haverhill, MA. Open Tuesday to Sunday.",
     type: "website",
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "The Nerve's storefront on Washington Street, lit up in red neon" }],
     url: "https://thenervehaverhill.com",

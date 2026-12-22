@@ -60,7 +60,7 @@ export function Hero() {
           Downtown Haverhill&apos;s <span className="neon-text">Stage.</span>
         </p>
         <p className="max-w-xl mx-auto md:mx-0 text-[color:var(--color-bone)]/85 mb-10 drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
-          Open six nights a week, every day but Monday. Live bands, karaoke,
+          Open six nights a week, Tuesday to Sunday. Live bands, karaoke,
           cold drinks, and the whole bar available for your private event.
         </p>
 
@@ -82,7 +82,7 @@ export function Hero() {
 
         <div className="mt-14 grid grid-cols-3 gap-4 max-w-sm mx-auto md:mx-0">
           {[
-            { label: "6 Days", sub: "Closed Mondays", href: "#visit" },
+            { label: "Tue–Sun", sub: "Six nights a week", href: "#visit" },
             { label: "Live", sub: "Bands & karaoke", href: "#calendar" },
             { label: "Parties", sub: "Book the bar", href: "#private" },
           ].map((n) => (

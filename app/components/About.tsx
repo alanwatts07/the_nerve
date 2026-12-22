@@ -22,7 +22,7 @@ export function About() {
               the sound.
             </p>
             <p>
-              We&apos;re open six nights a week, every day but Monday. Saturday
+              We&apos;re open six nights a week, Tuesday to Sunday. Saturday
               is the big night: usually the loudest karaoke in the Merrimack
               Valley, and a band when the right act comes through. Live music
               fills the rest of the week as we book it, and the quieter nights
