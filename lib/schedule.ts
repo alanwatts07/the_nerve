@@ -176,7 +176,7 @@ const specialShows: Array<Omit<Show, "dateLabel">> = [
     date: "2026-12-31",
     act: "DJ Double Vision: New Year's Eve",
     type: "DJ Set",
-    cover: "8 PM – 11:30 PM",
+    cover: "8 PM – close",
   },
   {
     date: "2027-01-16",
