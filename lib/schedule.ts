@@ -167,6 +167,18 @@ export async function nextKaraokeTime(): Promise<string | null> {
  */
 const specialShows: Array<Omit<Show, "dateLabel">> = [
   {
+    date: "2026-12-24",
+    act: "DJ Double Vision: Christmas Eve",
+    type: "DJ Set",
+    cover: "8 PM – 11:30 PM",
+  },
+  {
+    date: "2026-12-31",
+    act: "DJ Double Vision: New Year's Eve",
+    type: "DJ Set",
+    cover: "8 PM – 11:30 PM",
+  },
+  {
     date: "2027-01-16",
     act: "Hell on Heels",
     type: "Live Band",
@@ -222,7 +234,7 @@ function formatDateLabel(date: Date): string {
  * events fall off automatically.
  */
 /** Dates the bar is closed (holidays). Nothing is listed on these, even a weekly night. Add dates as "YYYY-MM-DD". */
-const closedDates = new Set(["2026-12-24", "2026-12-25"]);
+const closedDates = new Set(["2026-12-25"]);
 
 export async function getUpcomingShows(): Promise<Show[]> {
   const feed = await karaokeFromFeed();
