@@ -62,8 +62,8 @@ export async function Schedule() {
             <span className="neon-text">One Stage.</span>
           </h2>
           <p className="-mt-3 mb-8 border-l-2 border-[color:var(--color-nerve)] pl-4 text-[color:var(--color-bone)]/80 leading-relaxed">
-            <strong className="text-[color:var(--color-bone)]">We&apos;re a late-night bar.</strong> Doors open early, but most
-            nights the room really fills up between 9:30 and 10:30. Come early to grab a stool, or come late for the crowd.
+            <strong className="text-[color:var(--color-bone)]">Come early, stay a while.</strong> Grab a stool
+            before the show starts; on music and karaoke nights the room fills up as the night goes on.
           </p>
           <ul className="space-y-3">
             {thisWeek.map((night) => (

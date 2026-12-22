@@ -15,7 +15,7 @@ export function OnStage() {
             Live music
           </p>
           <h2 className="font-display text-5xl sm:text-7xl leading-none mb-8">
-            Loud. Late.
+            Loud. Live.
             <br />
             <span className="neon-text">Packed.</span>
           </h2>
