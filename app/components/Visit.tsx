@@ -72,7 +72,7 @@ export function Visit() {
               ))}
             </dl>
             <p className="text-xs text-[color:var(--color-ash)] mt-3">
-              Bar hours only. 21+ after 9 PM.
+              Bar hours only. 21+ always.
             </p>
           </div>
         </div>

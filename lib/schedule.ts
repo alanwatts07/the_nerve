@@ -221,6 +221,9 @@ function formatDateLabel(date: Date): string {
  * {@link specialShows} overriding the residency on any shared date. Past
  * events fall off automatically.
  */
+/** Dates the bar is closed (holidays). Nothing is listed on these, even a weekly night. Add dates as "YYYY-MM-DD". */
+const closedDates = new Set(["2026-12-24", "2026-12-25"]);
+
 export async function getUpcomingShows(): Promise<Show[]> {
   const feed = await karaokeFromFeed();
   const residencies = feed ? recurringNights : [...recurringNights, karaokeFallback];
@@ -236,7 +239,9 @@ export async function getUpcomingShows(): Promise<Show[]> {
   while (cursor <= end) {
     const iso = cursor.toISOString().slice(0, 10);
     const special = specialsByDate.get(iso);
-    if (special) {
+    if (closedDates.has(iso)) {
+      // Closed for a holiday: skip the day.
+    } else if (special) {
       shows.push({ ...special, dateLabel: formatDateLabel(cursor) });
     } else {
       const fromFeed = feedByDate.get(iso);
