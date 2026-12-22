@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bebas_Neue, Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const bebas = Bebas_Neue({
@@ -16,6 +17,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://thenervehaverhill.com"),
+  alternates: { canonical: "/" },
   title: "The Nerve — Downtown Haverhill's Stage",
   description:
     "Live music, karaoke and big Saturday nights on Washington Street in downtown Haverhill. Open every day but Monday. Book the bar for your private event, or book your band.",
@@ -33,6 +36,8 @@ export const metadata: Metadata = {
     description:
       "Live music and nights out on Washington Street in Haverhill, MA.",
     type: "website",
+    url: "https://thenervehaverhill.com",
+    siteName: "The Nerve",
     locale: "en_US",
   },
 };
@@ -48,7 +53,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${bebas.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

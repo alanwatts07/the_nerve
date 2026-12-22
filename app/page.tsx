@@ -14,6 +14,7 @@ import { venue } from "@/lib/schedule";
 const venueJsonLd = {
   "@context": "https://schema.org",
   "@type": "BarOrPub",
+  url: "https://thenervehaverhill.com",
   name: venue.name,
   // No telephone or email here: venue.phone and venue.email are still placeholders (555 number). Add them back
   // once the real ones are confirmed, so Google doesn't show a fake number.
