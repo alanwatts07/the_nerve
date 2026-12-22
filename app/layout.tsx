@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bebas_Neue, Inter } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
+import { SiteAnalytics } from "@/app/components/SiteAnalytics";
 import "./globals.css";
 
 const bebas = Bebas_Neue({
@@ -57,7 +57,7 @@ export default function RootLayout({
     <html lang="en" className={`${bebas.variable} ${inter.variable}`}>
       <body>
         {children}
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );
