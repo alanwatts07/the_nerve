@@ -144,7 +144,7 @@ async function karaokeFromFeed(): Promise<Array<Omit<Show, "dateLabel">> | null>
         date: e.date,
         act: e.title ?? `${e.kindLabel} w/ DJMC`,
         type: "Karaoke" as const,
-        cover: `No cover · ${e.startLabel} – ${e.endLabel}`,
+        cover: `No cover · ${e.startLabel} – ${e.endLabel}`.replace(/:00/g, ""),
         website: "https://kara.mattcorwin.dev",
         logo: "/djmc-logo.png",
       }));
@@ -157,7 +157,7 @@ async function karaokeFromFeed(): Promise<Array<Omit<Show, "dateLabel">> | null>
 export async function nextKaraokeTime(): Promise<string | null> {
   const nights = await karaokeFromFeed();
   const k = nights?.find((n) => n.type === "Karaoke");
-  return k ? k.cover.replace("No cover · ", "").replace(/:00/g, "") : null;
+  return k ? k.cover.replace("No cover · ", "") : null;
 }
 
 /**
