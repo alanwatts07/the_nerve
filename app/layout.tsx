@@ -34,12 +34,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Nerve — Downtown Haverhill's Stage",
     description:
-      "Live music and nights out on Washington Street in Haverhill, MA.",
+      "Live music, karaoke and comedy on Washington Street in Haverhill, MA. Open every day but Monday.",
     type: "website",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "The Nerve's storefront on Washington Street, lit up in red neon" }],
     url: "https://thenervehaverhill.com",
     siteName: "The Nerve",
     locale: "en_US",
   },
+  twitter: { card: "summary_large_image", images: ["/og.jpg"] },
 };
 
 export const viewport: Viewport = {
