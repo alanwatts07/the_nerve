@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { pastActs } from "@/lib/schedule";
 
 type FormState = "idle" | "sending" | "sent" | "error";
 
@@ -56,8 +55,8 @@ export function Performers() {
             </p>
             <ul className="space-y-3 pt-2">
               {[
-                ["Stage, lights and sound", "A real stage with a PA, monitors and stage lighting."],
-                ["Six nights a week", "Open Tuesday to Sunday. Weekends are the busiest; weeknights are great for acoustic sets and first gigs."],
+                ["Stage, lights and sound", "PA, monitors and stage lighting, ready when you load in."],
+                ["Any night we're open", "Weekends are the busiest; weeknights are great for acoustic sets and first gigs."],
                 ["Bring your people", "Tell us roughly how many come out to see you."],
               ].map(([t, d]) => (
                 <li key={t} className="flex gap-3">
@@ -69,10 +68,6 @@ export function Performers() {
                 </li>
               ))}
             </ul>
-            <p className="text-sm text-[color:var(--color-ash)] pt-2">
-              Join {pastActs.slice(0, -1).join(", ")} and {pastActs[pastActs.length - 1]} on the list of bands
-              who&apos;ve played here.
-            </p>
             <p className="text-sm text-[color:var(--color-ash)]">
               Takes two minutes. We&apos;ll get back to you about dates.
             </p>

@@ -16,24 +16,21 @@ export function About() {
           </div>
           <div className="md:col-span-3 space-y-6 text-lg leading-relaxed text-[color:var(--color-bone)]/80">
             <p>
-              The Nerve is a live-music bar on Washington Street — the kind of
-              room where the amps are louder than the TVs and the stage matters
-              more than the menu. No kitchen, no gimmicks. Just a room built for
-              the sound.
+              The Nerve is a bar on Washington Street in downtown Haverhill with
+              a real stage at the back. We don&apos;t serve food; we do drinks,
+              music and a good crowd.
             </p>
             <p>
-              We&apos;re open six nights a week, Tuesday to Sunday. Saturday
-              is the big night: usually the loudest karaoke in the Merrimack
-              Valley, and a band when the right act comes through. Live music
-              fills the rest of the week as we book it, and the quieter nights
-              are made for hanging out or booking the whole bar for your own
-              party. Whether you&apos;re stepping on stage for the first time or
-              the hundredth, there&apos;s a spot for you.
+              Saturday is the big night: karaoke most weeks, and a band when
+              we&apos;ve got one booked. Thursdays have a DJ, and we&apos;re
+              working on more bands and DJs for Fridays. Sundays, Tuesdays and
+              Wednesdays are quieter; come hang out, or book the whole bar for
+              your party.
             </p>
             <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/5">
-              <Stat n="6" label="Days a week" />
-              <Stat n="Any" label="Night for private events" />
-              <Stat n="103" label="Washington St., Haverhill" />
+              <Stat n="Tue–Sun" label="Open" />
+              <Stat n="Sat" label="Karaoke or a band" />
+              <Stat n="Thu" label="DJ night" />
             </div>
           </div>
         </div>

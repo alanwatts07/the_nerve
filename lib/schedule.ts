@@ -25,7 +25,7 @@ export const venue = {
     { day: "Tuesday", time: "4 PM – 12 AM" },
     { day: "Wednesday", time: "4 PM – 12 AM" },
     { day: "Thursday", time: "6 PM – 12 AM", note: "DJ Double Vision 8 PM – close" },
-    { day: "Friday", time: "6 PM – 2 AM", note: "Live music" },
+    { day: "Friday", time: "6 PM – 2 AM", note: "Bands & DJs when booked" },
     { day: "Saturday", time: "6 PM – 1 AM", note: "Karaoke or a band" },
   ] as Array<{ day: string; time: string; note?: string }>,
 };
@@ -38,7 +38,7 @@ export const thisWeek: WeeklyNight[] = [
     day: "Sun · Tue · Wed",
     title: "The Bar's Open",
     blurb:
-      "Laid-back nights: cold drinks, good music on the system and room to hang out. The easiest nights to book the whole place for your party.",
+      "Laid-back nights with music on the system and room to hang out. The easiest nights to book the whole place for your party.",
     time: "4 PM – 12 AM",
     feature: "Open 4 PM",
   },
@@ -46,16 +46,16 @@ export const thisWeek: WeeklyNight[] = [
     day: "Thursday",
     title: "DJ Double Vision",
     blurb:
-      "DJ Double Vision on the decks every Thursday from 8 PM on. Start the weekend a night early.",
+      "DJ Double Vision on the decks every Thursday from 8 PM on.",
     time: "Open 6 PM · DJ 8 PM – close",
     feature: "Every Thursday",
   },
   {
     day: "Friday",
-    title: "Live Bands",
+    title: "Bands & DJs",
     blurb:
-      "Local and touring bands on a full stage with lights and sound. We're filling Fridays now.",
-    time: "Bar opens 6 PM · Music 9 PM – 1 AM",
+      "We're booking bands and DJs for Fridays. Check the calendar below to see who's on this week.",
+    time: "Bar opens 6 PM",
     feature: "Booking now",
     booking: true,
   },
@@ -63,7 +63,7 @@ export const thisWeek: WeeklyNight[] = [
     day: "Saturday",
     title: "Saturday Night",
     blurb:
-      "There's always something on Saturday. Usually it's karaoke: thousands of songs, cold drinks, full room. When a band is booked, they get the stage. Check the calendar for this week.",
+      "Karaoke most Saturdays, with thousands of songs and a full room. When a band is booked, they get the stage. Check the calendar for this week.",
     time: "9 PM – 12 AM",
     feature: "Karaoke most weeks",
   },
@@ -157,7 +157,7 @@ async function karaokeFromFeed(): Promise<Array<Omit<Show, "dateLabel">> | null>
 export async function nextKaraokeTime(): Promise<string | null> {
   const nights = await karaokeFromFeed();
   const k = nights?.find((n) => n.type === "Karaoke");
-  return k ? k.cover.replace("No cover · ", "") : null;
+  return k ? k.cover.replace("No cover · ", "").replace(/:00/g, "") : null;
 }
 
 /**
@@ -180,7 +180,7 @@ const specialShows: Array<Omit<Show, "dateLabel">> = [
   },
   {
     date: "2026-06-20",
-    act: "Rotten Apple — Alice in Chains Tribute",
+    act: "Rotten Apple (Alice in Chains tribute)",
     type: "Special",
     cover: "$20 advance · $25 at the door · 8 PM",
     website: "https://www.rottenapple-usa.com",

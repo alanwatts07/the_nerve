@@ -60,7 +60,7 @@ export function PrivateEvents() {
             <ul className="space-y-3 pt-2">
               {[
                 ["Any night we're open", "Tuesday to Sunday."],
-                ["A real stage and sound", "Stage, PA and lights, plus the photo booth. Bring a band, a DJ or a playlist."],
+                ["Stage and sound", "Stage, PA and lights, plus the photo booth. Bring a band, a DJ or a playlist."],
                 ["Karaoke for your crowd", "Ask about a private karaoke night with the host who runs our Saturdays."],
               ].map(([t, d]) => (
                 <li key={t} className="flex gap-3">

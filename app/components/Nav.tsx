@@ -33,7 +33,7 @@ export function Nav() {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-        <a href="#top" className="flex items-center group" aria-label="The Nerve — home">
+        <a href="#top" className="flex items-center group" aria-label="The Nerve home">
           <Image
             src="/nerve.png"
             alt="The Nerve"

@@ -42,7 +42,7 @@ export function Footer() {
             Reach Us
           </h4>
           <p className="text-sm text-[color:var(--color-bone)]/80 max-w-xs">
-            DM us on Instagram for show updates, booking, and questions.
+            DM us on Instagram, or email bookings@thenervehaverhill.com for bands and private events.
           </p>
         </div>
       </div>
