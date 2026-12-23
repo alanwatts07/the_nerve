@@ -167,13 +167,6 @@ export async function nextKaraokeTime(): Promise<string | null> {
  */
 const specialShows: Array<Omit<Show, "dateLabel">> = [
   {
-    date: "2026-12-23",
-    act: "Karaoke w/ DJMC: Pre-Christmas Eve",
-    type: "Karaoke",
-    cover: "No cover · 8 PM – 11 PM",
-    website: "https://kara.mattcorwin.dev",
-  },
-  {
     date: "2026-12-24",
     act: "DJ Double Vision: Christmas Eve",
     type: "DJ Set",
