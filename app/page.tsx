@@ -1,4 +1,5 @@
 import { Nav } from "./components/Nav";
+import { getUpcomingShows } from "@/lib/schedule";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
 import { OnStage } from "./components/OnStage";
@@ -42,10 +43,12 @@ const venueJsonLd = {
 // Re-render hourly so past events drop off the calendar without a redeploy.
 export const revalidate = 3600;
 
-export default function Page() {
+export default async function Page() {
+  // Today's and tomorrow's shows feed the "Happening now" pill (it checks the clock in the browser).
+  const live = (await getUpcomingShows()).slice(0, 3).map(({ act, date, cover }) => ({ act, date, cover }));
   return (
     <>
-      <Nav />
+      <Nav live={live} />
       <main>
         <Hero />
         <OnStage />

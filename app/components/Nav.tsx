@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { venue } from "@/lib/schedule";
+import { LivePill, type PillShow } from "./LivePill";
 
 const links = [
   { href: "#live", label: "Live" },
@@ -13,7 +14,7 @@ const links = [
   { href: "#visit", label: "Visit" },
 ];
 
-export function Nav() {
+export function Nav({ live = [] }: { live?: PillShow[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -43,6 +44,10 @@ export function Nav() {
             priority
           />
         </a>
+
+        <div className="flex flex-1 min-w-0 justify-center px-3 md:flex-none md:order-last md:px-0 md:ml-4">
+          <LivePill shows={live} />
+        </div>
 
         <ul className="hidden md:flex items-center gap-7 text-sm uppercase tracking-widest text-[color:var(--color-ash)]">
           {links.map((l) => (
