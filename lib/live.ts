@@ -29,9 +29,10 @@ function venueNow(now: Date): number {
  * True while the show is on: from its start time to its end time (past midnight counts, e.g. 9 PM – 1 AM).
  * "8 PM – late" → until closing (midnight; 2 AM Fri; 1 AM Sat). No end time listed → assume three hours. No time at all → never "live" (we don't guess).
  */
-export function isLive(date: string, cover: string, now = new Date()): boolean {
+/** The show's start and end as venue wall-clock timestamps, or null if no time is listed (we don't guess). */
+function showWindow(date: string, cover: string): { start: number; end: number } | null {
   const t = times(cover);
-  if (!t.length) return false;
+  if (!t.length) return null;
   const [y, m, d] = date.split("-").map(Number);
   const day = Date.UTC(y, m - 1, d);
   const start = day + t[0] * 60_000;
@@ -40,6 +41,18 @@ export function isLive(date: string, cover: string, now = new Date()): boolean {
   const closeAt = day + (24 + CLOSE_AFTER_MIDNIGHT[new Date(day).getUTCDay()]) * 3_600_000;
   let end = t.length > 1 ? day + t[1] * 60_000 : open ? closeAt : start + 3 * 3_600_000;
   if (end <= start) end += 24 * 3_600_000; // ends after midnight
+  return { start, end };
+}
+
+export function isLive(date: string, cover: string, now = new Date()): boolean {
+  const w = showWindow(date, cover);
+  if (!w) return false;
   const n = venueNow(now);
-  return n >= start && n < end;
+  return n >= w.start && n < w.end;
+}
+
+/** True if the show hasn't ended yet (so last night's 9 PM – 1 AM show still counts at 12:30 AM). */
+export function notOverYet(date: string, cover: string, now = new Date()): boolean {
+  const w = showWindow(date, cover);
+  return !!w && venueNow(now) < w.end;
 }

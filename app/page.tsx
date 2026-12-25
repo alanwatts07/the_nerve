@@ -40,12 +40,12 @@ const venueJsonLd = {
   sameAs: [venue.instagram],
 };
 
-// Re-render hourly so past events drop off the calendar without a redeploy.
-export const revalidate = 3600;
+// Re-render every 15 minutes so past events (and last night's late show) drop off without a redeploy.
+export const revalidate = 900;
 
 export default async function Page() {
-  // Today's and tomorrow's shows feed the "Happening now" pill (it checks the clock in the browser).
-  const live = (await getUpcomingShows()).slice(0, 3).map(({ act, date, cover }) => ({ act, date, cover }));
+  // Last night's late show (while it's still on), today's and tomorrow's shows feed the "Happening now" pill (it checks the clock in the browser).
+  const live = (await getUpcomingShows()).slice(0, 4).map(({ act, date, cover }) => ({ act, date, cover }));
   return (
     <>
       <Nav live={live} />

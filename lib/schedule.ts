@@ -1,3 +1,4 @@
+import { notOverYet } from "./live";
 export type WeeklyNight = {
   day: string;
   title: string;
@@ -241,8 +242,10 @@ export async function getUpcomingShows(): Promise<Show[]> {
   const residencies = feed ? recurringNights : [...recurringNights, karaokeFallback];
   const feedByDate = new Map((feed ?? []).map((k) => [k.date, k]));
   const [y, m, d] = todayLocalISO().split("-").map(Number);
-  // Anchor everything at UTC midnight so weekday/label math is DST-immune.
-  const cursor = new Date(Date.UTC(y, m - 1, d));
+  // Anchor everything at UTC midnight so weekday/label math is DST-immune. Start at YESTERDAY so a show that runs
+  // past midnight (9 PM – 1 AM) stays listed, and keeps its "Happening now" pill, until it actually ends.
+  const todayISO = new Date(Date.UTC(y, m - 1, d)).toISOString().slice(0, 10);
+  const cursor = new Date(Date.UTC(y, m - 1, d - 1));
   const end = new Date(Date.UTC(y, m - 1 + HORIZON_MONTHS, d));
 
   const specialsByDate = new Map(specialShows.map((s) => [s.date, s]));
@@ -272,6 +275,7 @@ export async function getUpcomingShows(): Promise<Show[]> {
   // specials always show (and a booked band already replaces karaoke on its Saturday above).
   let karaokeShown = 0;
   return shows
+    .filter((s) => s.date >= todayISO || notOverYet(s.date, s.cover)) // last night's show only while it's still on
     .sort((a, b) => a.date.localeCompare(b.date))
     .filter((s) => s.type !== "Karaoke" || ++karaokeShown <= KARAOKE_LISTED);
 }
