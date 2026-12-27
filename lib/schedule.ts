@@ -188,7 +188,7 @@ const specialShows: Array<Omit<Show, "dateLabel">> = [
     date: "2027-01-16",
     act: "Hell on Heels",
     type: "Live Band",
-    cover: "No cover · 8 PM – close",
+    cover: "No cover · 8 PM – late",
     facebook: "https://www.facebook.com/profile.php?id=100064003544460",
     logo: "/hell-on-heels.jpg",
   },
