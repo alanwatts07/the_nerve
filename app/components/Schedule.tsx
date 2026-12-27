@@ -174,6 +174,16 @@ export async function Schedule() {
               );
             })}
           </ol>
+          <a
+            href="/calendar"
+            className="mt-5 flex items-center justify-between gap-3 border border-[color:var(--color-nerve)]/50 bg-[color:var(--color-nerve)]/10 px-5 py-4 hover:bg-[color:var(--color-nerve)]/20 transition-colors"
+          >
+            <span>
+              <span className="block font-semibold">View full calendar</span>
+              <span className="text-sm text-[color:var(--color-bone)]/70">Every band, DJ and karaoke night, month by month (plus who&apos;s already played).</span>
+            </span>
+            <span aria-hidden className="text-[color:var(--color-nerve)] text-xl">→</span>
+          </a>
           <p className="mt-6 text-sm text-[color:var(--color-ash)]">
             Lineup updates weekly. Follow{" "}
             <a

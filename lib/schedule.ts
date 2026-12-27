@@ -88,6 +88,8 @@ export type Show = {
 type RecurringNight = Omit<Show, "date" | "dateLabel"> & {
   /** 0 = Sunday … 6 = Saturday. */
   weekday: number;
+  /** First night of the residency ("YYYY-MM-DD"). The full calendar doesn't invent nights before this. */
+  since?: string;
 };
 
 /**
@@ -98,6 +100,7 @@ type RecurringNight = Omit<Show, "date" | "dateLabel"> & {
 const recurringNights: RecurringNight[] = [
   {
     weekday: 4, // Thursday, every week from Dec 17, 2026
+    since: "2026-12-17",
     act: "DJ Double Vision",
     type: "DJ Set",
     cover: "No cover · 8 PM – close",
@@ -133,9 +136,9 @@ type FeedEvent = {
 };
 
 /** The karaoke app's upcoming nights at The Nerve as calendar rows, or null if the feed is unreachable. */
-async function karaokeFromFeed(): Promise<Array<Omit<Show, "dateLabel">> | null> {
+async function karaokeFromFeed(count = 12): Promise<Array<Omit<Show, "dateLabel">> | null> {
   try {
-    const res = await fetch(KARAOKE_FEED, { next: { revalidate: 600 } });
+    const res = await fetch(KARAOKE_FEED.replace("count=12", `count=${count}`), { next: { revalidate: 600 } });
     if (!res.ok) return null;
     const { events } = (await res.json()) as { events: FeedEvent[] };
     return events
@@ -209,7 +212,7 @@ const HORIZON_MONTHS = 2;
  * Today's date as a "YYYY-MM-DD" string in the venue's local time
  * (America/New_York), so the cutoff flips at local midnight, not UTC midnight.
  */
-function todayLocalISO(): string {
+export function todayLocalISO(): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/New_York",
   }).format(new Date());
@@ -237,20 +240,19 @@ function formatDateLabel(date: Date): string {
 /** Dates the bar is closed (holidays). Nothing is listed on these, even a weekly night. Add dates as "YYYY-MM-DD". */
 const closedDates = new Set(["2026-12-25"]);
 
-export async function getUpcomingShows(): Promise<Show[]> {
-  const feed = await karaokeFromFeed();
-  const residencies = feed ? recurringNights : [...recurringNights, karaokeFallback];
+/** Every show from startISO through endISO (inclusive), specials overriding residencies, closed days skipped. */
+function buildShows(
+  startISO: string,
+  endISO: string,
+  feed: Array<Omit<Show, "dateLabel">> | null,
+  includeFallback: boolean,
+): Show[] {
+  const residencies = feed || !includeFallback ? recurringNights : [...recurringNights, karaokeFallback];
   const feedByDate = new Map((feed ?? []).map((k) => [k.date, k]));
-  const [y, m, d] = todayLocalISO().split("-").map(Number);
-  // Anchor everything at UTC midnight so weekday/label math is DST-immune. Start at YESTERDAY so a show that runs
-  // past midnight (9 PM – 1 AM) stays listed, and keeps its "Happening now" pill, until it actually ends.
-  const todayISO = new Date(Date.UTC(y, m - 1, d)).toISOString().slice(0, 10);
-  const cursor = new Date(Date.UTC(y, m - 1, d - 1));
-  const end = new Date(Date.UTC(y, m - 1 + HORIZON_MONTHS, d));
-
   const specialsByDate = new Map(specialShows.map((s) => [s.date, s]));
+  const cursor = new Date(startISO + "T00:00:00Z");
+  const end = new Date(endISO + "T00:00:00Z");
   const shows: Show[] = [];
-
   while (cursor <= end) {
     const iso = cursor.toISOString().slice(0, 10);
     const special = specialsByDate.get(iso);
@@ -260,16 +262,52 @@ export async function getUpcomingShows(): Promise<Show[]> {
       shows.push({ ...special, dateLabel: formatDateLabel(cursor) });
     } else {
       const fromFeed = feedByDate.get(iso);
-      const night = residencies.find((n) => n.weekday === cursor.getUTCDay());
+      const night = residencies.find((n) => n.weekday === cursor.getUTCDay() && (!n.since || iso >= n.since));
       if (fromFeed) {
         shows.push({ ...fromFeed, dateLabel: formatDateLabel(cursor) });
       } else if (night) {
-        const { weekday: _weekday, ...rest } = night;
+        const { weekday: _weekday, since: _since, ...rest } = night;
         shows.push({ ...rest, date: iso, dateLabel: formatDateLabel(cursor) });
       }
     }
     cursor.setUTCDate(cursor.getUTCDate() + 1);
   }
+  return shows;
+}
+
+/** Earliest month the full calendar lets you page back to. */
+export const CALENDAR_FIRST_MONTH = "2026-06";
+/** The full calendar looks this many months ahead. */
+export const CALENDAR_MONTHS_AHEAD = 6;
+
+/**
+ * Everything in one month ("YYYY-MM") for the full calendar page: bands, DJs and karaoke, past and future. Past
+ * karaoke nights aren't listed (the karaoke feed only knows what's coming), so the past shows bands, specials and DJ
+ * nights; that's what people look back for anyway.
+ */
+export async function getMonthShows(month: string): Promise<Show[]> {
+  const [y, m] = month.split("-").map(Number);
+  const startISO = new Date(Date.UTC(y, m - 1, 1)).toISOString().slice(0, 10);
+  const endISO = new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+  const todayISO = todayLocalISO();
+  const feed = endISO >= todayISO ? await karaokeFromFeed(40) : [];
+  // Only fall back to "every Saturday" karaoke for future days when the feed is down.
+  const past = startISO < todayISO ? buildShows(startISO, endISO, feed ?? [], false).filter((s) => s.date < todayISO) : [];
+  const future = endISO >= todayISO
+    ? buildShows(startISO > todayISO ? startISO : todayISO, endISO, feed, true)
+    : [];
+  return [...past, ...future].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+export async function getUpcomingShows(): Promise<Show[]> {
+  const feed = await karaokeFromFeed();
+  const [y, m, d] = todayLocalISO().split("-").map(Number);
+  // Anchor everything at UTC midnight so weekday/label math is DST-immune. Start at YESTERDAY so a show that runs
+  // past midnight (9 PM – 1 AM) stays listed, and keeps its "Happening now" pill, until it actually ends.
+  const todayISO = new Date(Date.UTC(y, m - 1, d)).toISOString().slice(0, 10);
+  const startISO = new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10);
+  const endISO = new Date(Date.UTC(y, m - 1 + HORIZON_MONTHS, d)).toISOString().slice(0, 10);
+  const shows = buildShows(startISO, endISO, feed, true);
 
   // Keep the lineup from reading like a karaoke ad: only the next few karaoke Saturdays are listed. Bands and
   // specials always show (and a booked band already replaces karaoke on its Saturday above).
