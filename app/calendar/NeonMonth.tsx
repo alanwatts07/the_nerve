@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import type { Show } from "@/lib/schedule";
 
 const typeDot: Record<Show["type"], string> = {
@@ -137,7 +138,17 @@ export function NeonMonth({
             </div>
             <ul className="space-y-4">
               {openShows.map((s) => (
-                <li key={s.act} className="border-t border-white/10 pt-4">
+                <li key={s.act} className="border-t border-white/10 pt-4 flex gap-4">
+                  {s.logo && (
+                    <Image
+                      src={s.logo}
+                      alt=""
+                      width={80}
+                      height={80}
+                      className="shrink-0 h-16 w-16 sm:h-20 sm:w-20 rounded-lg object-cover bg-black ring-1 ring-[color:var(--color-nerve)]/40 shadow-[0_6px_18px_-6px_rgba(255,31,61,0.6)]"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1">
                   <div className="text-xl font-semibold">{s.act}</div>
                   <div className="flex flex-wrap items-center gap-3 mt-1.5">
                     <span className={`text-[10px] uppercase tracking-widest px-2 py-0.5 border ${typeText[s.type]}`}>{s.type}</span>
@@ -177,6 +188,7 @@ export function NeonMonth({
                       )}
                     </div>
                   )}
+                  </div>
                 </li>
               ))}
             </ul>
