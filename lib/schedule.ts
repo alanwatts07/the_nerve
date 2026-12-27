@@ -80,6 +80,8 @@ export type Show = {
   website?: string;
   /** Instagram profile or post. Renders as a secondary action button. */
   instagram?: string;
+  /** Facebook page, for acts with no site or Instagram. Renders as a secondary action button. */
+  facebook?: string;
   /** Optional artist/host logo path under /public. Renders as a uniform thumb. */
   logo?: string;
 };
@@ -187,6 +189,7 @@ const specialShows: Array<Omit<Show, "dateLabel">> = [
     act: "Hell on Heels",
     type: "Live Band",
     cover: "No cover · 8 PM – close",
+    facebook: "https://www.facebook.com/profile.php?id=100064003544460",
   },
   {
     date: "2026-12-11",
