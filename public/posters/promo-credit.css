@@ -5,3 +5,10 @@
 .wbm-credit::before { content: ""; width: 1px; height: .55in; background: linear-gradient(to top, transparent, rgba(255,31,61,.8)); }
 .wbm-credit b { font-weight: 700; color: rgba(255,255,255,.78); letter-spacing: .22em; }
 .wbm-credit i { font-style: normal; color: #ff1f3d; text-shadow: 0 0 8px rgba(255,31,61,.6); }
+
+/* Footer version: sits centered in a poster's .foot row, between the venue and the handle. */
+.wbm-foot { display: inline-flex; align-items: center; gap: .12in; font-size: .82em; color: rgba(237,237,237,.45); }
+.wbm-foot::before, .wbm-foot::after { content: ""; width: .35in; height: 1px; background: linear-gradient(to right, transparent, rgba(255,31,61,.8)); }
+.wbm-foot::after { background: linear-gradient(to left, transparent, rgba(255,31,61,.8)); }
+.wbm-foot b { color: rgba(255,255,255,.8); }
+.wbm-foot i { font-style: normal; color: #ff1f3d; text-shadow: 0 0 8px rgba(255,31,61,.6); }
