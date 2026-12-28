@@ -106,6 +106,7 @@ const recurringNights: RecurringNight[] = [
     act: "DJ Double Vision",
     type: "DJ Set",
     cover: "No cover · 8 PM – close",
+    facebook: "https://www.facebook.com/djdoublevision1",
   },
 ];
 
