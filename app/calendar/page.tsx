@@ -179,23 +179,13 @@ function ShowList({ title, shows, past }: { title: string; shows: Show[]; past?:
                 </div>
               </div>
             </div>
-            {(s.website || s.instagram || s.facebook || s.video) && (
+            {(s.website || s.instagram || s.facebook) && (
               <div className="col-span-2 sm:col-span-1 flex gap-2 flex-wrap">
                 {s.website && (
                   <a href={s.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest px-3 py-1.5 border border-[color:var(--color-nerve)]/60 hover:bg-[color:var(--color-nerve)] hover:text-[color:var(--color-ink)] transition-colors">
                     {s.type === "Special" && !past ? "Tickets" : "Website"} <span aria-hidden>↗</span>
                   </a>
                 )}
-                {s.video && (
-                        <a
-                          href={s.video}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest px-3 py-1.5 border border-white/15 text-[color:var(--color-bone)] hover:border-[color:var(--color-bone)] transition-colors"
-                        >
-                          ▶ Watch the video <span aria-hidden>↗</span>
-                        </a>
-                      )}
 {s.facebook && (
                         <a
                           href={s.facebook}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getUpcomingShows, nextKaraokeTime, thisWeek, venue } from "@/lib/schedule";
 import { LiveRow } from "./LiveRow";
+import { VideoEmbed } from "./VideoEmbed";
 
 const typeStyles: Record<string, string> = {
   "Live Band": "text-[color:var(--color-nerve)] border-[color:var(--color-nerve)]/50",
@@ -146,7 +147,7 @@ export async function Schedule() {
                       </div>
                     </div>
                   </div>
-                  {(show.website || show.instagram || show.facebook || show.video) && (
+                  {(show.website || show.instagram || show.facebook) && (
                     <div className="col-span-2 sm:col-span-1 flex gap-2 flex-wrap">
                       {show.website && (
                         <a
@@ -156,16 +157,6 @@ export async function Schedule() {
                           className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest px-3 py-1.5 border border-[color:var(--color-nerve)]/60 text-[color:var(--color-bone)] hover:bg-[color:var(--color-nerve)] hover:text-[color:var(--color-ink)] transition-colors"
                         >
                           {websiteLabel} <span aria-hidden>↗</span>
-                        </a>
-                      )}
-                      {show.video && (
-                        <a
-                          href={show.video}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest px-3 py-1.5 border border-white/15 text-[color:var(--color-bone)] hover:border-[color:var(--color-bone)] transition-colors"
-                        >
-                          ▶ Watch the video <span aria-hidden>↗</span>
                         </a>
                       )}
 {show.facebook && (
@@ -189,6 +180,14 @@ export async function Schedule() {
                         </a>
                       )}
                     </div>
+                  )}
+                  {show.video && (
+                    <details className="col-span-2 group/vid">
+                      <summary className="cursor-pointer list-none inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest px-3 py-1.5 border border-[color:var(--color-nerve)]/60 text-[color:var(--color-bone)] hover:bg-[color:var(--color-nerve)] hover:text-[color:var(--color-ink)] transition-colors">
+                        <span className="group-open/vid:hidden">▶ Play the video</span><span className="hidden group-open/vid:inline">Hide the video</span>
+                      </summary>
+                      <VideoEmbed url={show.video} title={`${show.act} video`} />
+                    </details>
                   )}
                 </LiveRow>
               );

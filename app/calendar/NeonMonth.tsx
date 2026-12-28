@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import type { Show } from "@/lib/schedule";
+import { VideoEmbed } from "@/app/components/VideoEmbed";
 
 const typeDot: Record<Show["type"], string> = {
   "Live Band": "bg-[color:var(--color-nerve)]",
@@ -117,7 +118,7 @@ export function NeonMonth({
           aria-label={longDate(open)}
         >
           <div
-            className="neon-pop w-full max-w-md rounded-xl border border-[color:var(--color-nerve)]/60 bg-[#0e0809] p-5 sm:p-6"
+            className="neon-pop w-full max-w-md max-h-[90vh] overflow-y-auto rounded-xl border border-[color:var(--color-nerve)]/60 bg-[#0e0809] p-5 sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 mb-4">
@@ -154,7 +155,7 @@ export function NeonMonth({
                     <span className={`text-[10px] uppercase tracking-widest px-2 py-0.5 border ${typeText[s.type]}`}>{s.type}</span>
                     <span className="font-mono text-sm text-[color:var(--color-bone)]/80">{s.cover}</span>
                   </div>
-                  {(s.website || s.instagram || s.facebook || s.video) && (
+                  {(s.website || s.instagram || s.facebook) && (
                     <div className="flex gap-2 mt-3">
                       {s.website && (
                         <a
@@ -164,16 +165,6 @@ export function NeonMonth({
                           className="text-[10px] uppercase tracking-widest px-3 py-1.5 border border-[color:var(--color-nerve)]/60 hover:bg-[color:var(--color-nerve)] hover:text-[color:var(--color-ink)] transition-colors"
                         >
                           {s.type === "Special" && open >= today ? "Tickets" : "Website"} ↗
-                        </a>
-                      )}
-                      {s.video && (
-                        <a
-                          href={s.video}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest px-3 py-1.5 border border-white/15 text-[color:var(--color-bone)] hover:border-[color:var(--color-bone)] transition-colors"
-                        >
-                          ▶ Watch the video <span aria-hidden>↗</span>
                         </a>
                       )}
 {s.facebook && (
@@ -198,6 +189,7 @@ export function NeonMonth({
                       )}
                     </div>
                   )}
+                  {s.video && <VideoEmbed url={s.video} title={`${s.act} video`} />}
                   </div>
                 </li>
               ))}
