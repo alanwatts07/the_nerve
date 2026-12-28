@@ -1,0 +1,7 @@
+/* "Promo by Web by Matt" credit: a slim vertical tag on the right edge, gig-poster style. Reusable on any poster. */
+.wbm-credit { position: absolute; right: .2in; bottom: 1.4in; z-index: 4; writing-mode: vertical-rl; transform: rotate(180deg);
+  display: flex; align-items: center; gap: .1in; font-family: "Inter", system-ui, sans-serif; font-size: 8.5pt; letter-spacing: .32em;
+  text-transform: uppercase; color: rgba(237,237,237,.42); white-space: nowrap; }
+.wbm-credit::before { content: ""; width: 1px; height: .55in; background: linear-gradient(to top, transparent, rgba(255,31,61,.8)); }
+.wbm-credit b { font-weight: 700; color: rgba(255,255,255,.78); letter-spacing: .22em; }
+.wbm-credit i { font-style: normal; color: #ff1f3d; text-shadow: 0 0 8px rgba(255,31,61,.6); }
