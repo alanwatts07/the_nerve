@@ -82,6 +82,8 @@ export type Show = {
   instagram?: string;
   /** Facebook page, for acts with no site or Instagram. Renders as a secondary action button. */
   facebook?: string;
+  /** A promo video (e.g. a Facebook reel). Renders as a "Watch the video" button. */
+  video?: string;
   /** Optional artist/host logo path under /public. Renders as a uniform thumb. */
   logo?: string;
 };
@@ -184,6 +186,8 @@ const specialShows: Array<Omit<Show, "dateLabel">> = [
     act: "DJ Double Vision: New Year's Eve",
     type: "DJ Set",
     cover: "8 PM – close",
+    facebook: "https://www.facebook.com/djdoublevision1",
+    video: "https://www.facebook.com/reel/1017863817634065",
   },
   {
     date: "2027-01-16",
