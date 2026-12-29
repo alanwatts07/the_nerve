@@ -105,7 +105,7 @@ export function Hero({ shows }: { shows: NextUpShow[] }) {
         </div>
       </div>
 
-      <div className="hidden md:block absolute right-8 lg:right-12 top-[50svh] z-20">
+      <div className="hidden md:block absolute right-8 lg:right-12 top-28 z-20">
         <NextUp shows={shows} variant="card" />
       </div>
 
