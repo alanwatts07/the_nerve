@@ -13,7 +13,7 @@ function venueToday(offsetDays = 0): string {
 }
 
 /**
- * The next thing on the calendar (or what's on right now), in a see-through glass box over the hero photo.
+ * The next thing on the calendar, in a see-through glass box over the hero photo. Hidden while a show is on (the top-bar pill covers that).
  * Phones: a slim bar across the top of the photo. Bigger screens: a card on the right, over the bar.
  */
 export function NextUp({ shows, variant }: { shows: NextUpShow[]; variant: "bar" | "card" }) {
@@ -24,7 +24,8 @@ export function NextUp({ shows, variant }: { shows: NextUpShow[]; variant: "bar"
       const today = venueToday();
       const tomorrow = venueToday(1);
       const live = shows.find((s) => isLive(s.date, s.cover));
-      if (live) return setState({ show: live, when: "On now", live: true });
+      // While a show is on, the "Happening now" pill in the top bar says it; this box steps aside.
+      if (live) return setState(null);
       const next = shows.find((s) => (s.date === today ? notOverYet(s.date, s.cover) || !/\d\s*(AM|PM)/i.test(s.cover) : s.date > today));
       if (!next) return setState(null);
       const when = next.date === today ? "Tonight" : next.date === tomorrow ? "Tomorrow" : next.dateLabel;
