@@ -155,7 +155,7 @@ export function NeonMonth({
                     <span className={`text-[10px] uppercase tracking-widest px-2 py-0.5 border ${typeText[s.type]}`}>{s.type}</span>
                     <span className="font-mono text-sm text-[color:var(--color-bone)]/80">{s.cover}</span>
                   </div>
-                  {(s.website || s.instagram || s.facebook) && (
+                  {(s.website || s.instagram || s.facebook || s.event) && (
                     <div className="flex gap-2 mt-3">
                       {s.website && (
                         <a
@@ -165,6 +165,16 @@ export function NeonMonth({
                           className="text-[10px] uppercase tracking-widest px-3 py-1.5 border border-[color:var(--color-nerve)]/60 hover:bg-[color:var(--color-nerve)] hover:text-[color:var(--color-ink)] transition-colors"
                         >
                           {s.type === "Special" && open >= today ? "Tickets" : "Website"} ↗
+                        </a>
+                      )}
+{s.event && (
+                        <a
+                          href={s.event}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest px-3 py-1.5 border border-[color:var(--color-nerve)]/60 text-[color:var(--color-bone)] hover:bg-[color:var(--color-nerve)] hover:text-[color:var(--color-ink)] transition-colors"
+                        >
+                          Facebook event <span aria-hidden>↗</span>
                         </a>
                       )}
 {s.facebook && (

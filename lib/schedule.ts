@@ -82,6 +82,8 @@ export type Show = {
   instagram?: string;
   /** Facebook page, for acts with no site or Instagram. Renders as a secondary action button. */
   facebook?: string;
+  /** The show's Facebook event page (RSVP / "Going"). Renders as a "Facebook event" button. */
+  event?: string;
   /** A promo video (e.g. a Facebook reel). Renders as a "Watch the video" button. */
   video?: string;
   /** Optional artist/host logo path under /public. Renders as a uniform thumb. */
@@ -195,6 +197,7 @@ const specialShows: Array<Omit<Show, "dateLabel">> = [
     type: "Live Band",
     cover: "No cover · 9 PM – 12 AM",
     facebook: "https://www.facebook.com/profile.php?id=100064003544460",
+    event: "https://www.facebook.com/events/1935275024285599",
     logo: "/hell-on-heels.jpg",
   },
   {
