@@ -51,7 +51,7 @@ export function Footer() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-6 flex flex-col items-center gap-4 text-center text-xs text-[color:var(--color-ash)]">
           {/* Builder credit: who made this site, and where to get one. */}
           <a
-            href="https://webbymatt.com/work"
+            href="https://webbymatt.com"
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-center gap-3 rounded-2xl border border-violet-400/25 bg-[#0c0919] px-3.5 py-2.5 no-underline transition-colors hover:border-violet-300/60"
