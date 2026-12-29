@@ -110,7 +110,7 @@ const recurringNights: RecurringNight[] = [
     act: "DJ Double Vision",
     type: "DJ Set",
     cover: "No cover · 8 PM – close",
-    facebook: "https://www.facebook.com/djdoublevision1",
+    facebook: "https://www.facebook.com/PlatformDjMixMastaBlendsCuts",
   },
 ];
 
@@ -188,7 +188,7 @@ const specialShows: Array<Omit<Show, "dateLabel">> = [
     act: "DJ Double Vision: New Year's Eve",
     type: "DJ Set",
     cover: "8 PM – close",
-    facebook: "https://www.facebook.com/djdoublevision1",
+    facebook: "https://www.facebook.com/PlatformDjMixMastaBlendsCuts",
     video: "https://www.facebook.com/reel/1017863817634065",
   },
   {
