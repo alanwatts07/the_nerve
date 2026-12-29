@@ -1,7 +1,8 @@
 import Image from "next/image";
+import { NextUp, type NextUpShow } from "./NextUp";
 
 // The bar lit up inside, with the copy and logo on the left so the bar shows on the right.
-export function Hero() {
+export function Hero({ shows }: { shows: NextUpShow[] }) {
   return (
     <section
       id="top"
@@ -18,6 +19,9 @@ export function Hero() {
           className="object-cover object-[50%_62%]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black" />
+        <div className="absolute inset-x-3 top-3 z-10">
+          <NextUp shows={shows} variant="bar" />
+        </div>
       </div>
 
       {/* Larger screens: the bar fills the background. */}
@@ -99,6 +103,10 @@ export function Hero() {
           ))}
         </div>
         </div>
+      </div>
+
+      <div className="hidden md:block absolute right-8 lg:right-12 top-[50svh] z-20">
+        <NextUp shows={shows} variant="card" />
       </div>
 
       <div className="hidden md:block absolute bottom-6 left-1/2 -translate-x-1/2 text-[color:var(--color-bone)]/50 text-xs uppercase tracking-[0.3em] animate-pulse-slow">

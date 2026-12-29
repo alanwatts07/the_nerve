@@ -45,12 +45,15 @@ export const revalidate = 900;
 
 export default async function Page() {
   // Last night's late show (while it's still on), today's and tomorrow's shows feed the "Happening now" pill (it checks the clock in the browser).
-  const live = (await getUpcomingShows()).slice(0, 4).map(({ act, date, cover }) => ({ act, date, cover }));
+  const upcoming = await getUpcomingShows();
+  const live = upcoming.slice(0, 4).map(({ act, date, cover }) => ({ act, date, cover }));
+  // The "Next up" glass box on the hero.
+  const nextUp = upcoming.slice(0, 6).map(({ act, date, dateLabel, cover, type, logo }) => ({ act, date, dateLabel, cover, type, logo }));
   return (
     <>
       <Nav live={live} />
       <main>
-        <Hero />
+        <Hero shows={nextUp} />
         <OnStage />
         <Schedule />
         <About />
