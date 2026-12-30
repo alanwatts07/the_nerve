@@ -30,7 +30,7 @@ const venueJsonLd = {
   servesCuisine: [],
   priceRange: "$$",
   openingHoursSpecification: [
-    { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "18:00", closes: "00:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "16:00", closes: "00:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Tuesday", opens: "18:00", closes: "00:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Wednesday", opens: "18:00", closes: "00:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Thursday", opens: "18:00", closes: "00:00" },

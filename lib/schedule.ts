@@ -21,7 +21,7 @@ export const venue = {
     "https://www.google.com/maps/search/?api=1&query=103+Washington+Street+Haverhill+MA",
   instagram: "https://instagram.com/thenervebar",
   hours: [
-    { day: "Sunday", time: "6 PM – 12 AM" },
+    { day: "Sunday", time: "4 PM – 12 AM" },
     { day: "Monday", time: "Closed" },
     { day: "Tuesday", time: "6 PM – 12 AM" },
     { day: "Wednesday", time: "6 PM – 12 AM" },
@@ -66,8 +66,8 @@ export const thisWeek: WeeklyNight[] = [
     title: "The Bar's Open",
     blurb:
       "Laid-back nights with music on the system and room to hang out. The easiest nights to book the whole place for your party.",
-    time: "6 PM – 12 AM",
-    feature: "Open 6 PM",
+    time: "Sun 4 PM – 12 AM · Tue & Wed 6 PM – 12 AM",
+    feature: "Sundays from 4 PM",
   },
   {
     day: "Thursday",
