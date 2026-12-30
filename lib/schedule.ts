@@ -137,6 +137,7 @@ const recurringNights: RecurringNight[] = [
     type: "DJ Set",
     cover: "No cover · 8 PM – close",
     facebook: "https://www.facebook.com/PlatformDjMixMastaBlendsCuts",
+    logo: "/dj-double-vision.jpg",
   },
 ];
 
@@ -208,6 +209,7 @@ const specialShows: Array<Omit<Show, "dateLabel">> = [
     act: "DJ Double Vision: Christmas Eve",
     type: "DJ Set",
     cover: "8 PM – 11:30 PM",
+    logo: "/dj-double-vision.jpg",
   },
   {
     date: "2026-12-31",
@@ -216,6 +218,7 @@ const specialShows: Array<Omit<Show, "dateLabel">> = [
     cover: "8 PM – 1 AM",
     facebook: "https://www.facebook.com/PlatformDjMixMastaBlendsCuts",
     video: "https://www.facebook.com/reel/1017863817634065",
+    logo: "/dj-double-vision.jpg",
   },
   {
     date: "2027-01-16",
