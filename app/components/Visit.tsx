@@ -1,4 +1,4 @@
-import { venue } from "@/lib/schedule";
+import { venue, hoursThisWeek } from "@/lib/schedule";
 
 export function Visit() {
   return (
@@ -46,7 +46,7 @@ export function Visit() {
               Hours
             </h3>
             <dl className="divide-y divide-white/5 border-y border-white/5">
-              {venue.hours.map((h) => (
+              {hoursThisWeek().map((h) => (
                 <div
                   key={h.day}
                   className="flex justify-between items-baseline gap-4 py-2.5 text-sm"
@@ -57,7 +57,9 @@ export function Visit() {
                       className={`font-mono ${
                         h.time === "Closed"
                           ? "text-[color:var(--color-ash)]"
-                          : "text-[color:var(--color-bone)]"
+                          : h.special
+                            ? "text-[color:var(--color-nerve-hot)]"
+                            : "text-[color:var(--color-bone)]"
                       }`}
                     >
                       {h.time}

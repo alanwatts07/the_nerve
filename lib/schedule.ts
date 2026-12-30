@@ -31,6 +31,32 @@ export const venue = {
   ] as Array<{ day: string; time: string; note?: string }>,
 };
 
+/**
+ * One-off hours (holidays). During the week leading up to the date, that weekday's row in Hours shows these
+ * instead of the regular hours, then it goes back to normal on its own. Opens/closes feed Google (24h clock).
+ */
+export const specialHours = [
+  { date: "2026-12-31", time: "6 PM – 1 AM", note: "New Year's Eve · DJ 8 PM – 1 AM", opens: "18:00", closes: "01:00" },
+];
+
+/** Haverhill's date today as YYYY-MM-DD. */
+function venueToday(now: Date): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(now);
+}
+
+/** The Hours list for the coming week: regular hours, with any holiday in the next 7 days swapped in. */
+export function hoursThisWeek(now = new Date()) {
+  const today = venueToday(now);
+  const week = new Date(Date.parse(today + "T00:00:00Z") + 6 * 86_400_000).toISOString().slice(0, 10);
+  return venue.hours.map((h) => {
+    const s = specialHours.find((x) => {
+      const day = new Date(x.date + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
+      return day === h.day && x.date >= today && x.date <= week;
+    });
+    return s ? { day: h.day, time: s.time, note: s.note, special: true } : { ...h, special: false };
+  });
+}
+
 /** Bands that have already played The Nerve. Shown as "Who's played here". */
 export const pastActs = ["Prospect Hill", "Slip Biscuit", "The Hard Passes", "Hell on Heels", "Rotten Apple"];
 

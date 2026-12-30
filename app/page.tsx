@@ -10,7 +10,7 @@ import { Visit } from "./components/Visit";
 import { Performers } from "./components/Performers";
 import { PrivateEvents } from "./components/PrivateEvents";
 import { Footer } from "./components/Footer";
-import { venue } from "@/lib/schedule";
+import { venue, specialHours } from "@/lib/schedule";
 
 const venueJsonLd = {
   "@context": "https://schema.org",
@@ -37,6 +37,13 @@ const venueJsonLd = {
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "18:00", closes: "02:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "18:00", closes: "01:00" },
   ],
+  specialOpeningHoursSpecification: specialHours.map((x) => ({
+    "@type": "OpeningHoursSpecification",
+    validFrom: x.date,
+    validThrough: x.date,
+    opens: x.opens,
+    closes: x.closes,
+  })),
   sameAs: [venue.instagram],
 };
 
